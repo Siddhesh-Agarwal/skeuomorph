@@ -1,6 +1,6 @@
-# Cloudflare Workers static assets. `pnpm verify` lints, typechecks, tests,
-# validates the registry and exports the site into `out/`; `wrangler deploy`
-# serves that directory. There is no server script.
+# Cloudflare Workers static assets. The Worker is connected to the repo and
+# publishes `out/` on every push to `main`; do not run `wrangler deploy` by hand.
+# There is no server script.
 name = "skeuomorph"
 compatibility_date = "2026-12-09"
 

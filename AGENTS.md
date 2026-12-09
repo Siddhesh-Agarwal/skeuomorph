@@ -21,7 +21,6 @@ the Next app in `app/` is docs and demo, not the product.
   One file: `node --test scripts/registry-lint.test.mjs`.
 - `pnpm format` — Biome, and it must keep `--write --unsafe`. Class sorting is an
   unsafe fix only; `pnpm lint` is read-only and will report unsorted classes.
-- `pnpm deploy` — build, then `wrangler deploy` (static assets, no server script).
 - `pnpm contrast` — WCAG gate over every material × theme × surface × state.
   Grain is modelled at its mean alpha, not the extreme pixel; do not "tighten"
   it to the extreme or all visible texture fails.
@@ -78,8 +77,11 @@ Traps:
 
 ## Deploy and CI
 
+- **Never deploy by hand.** Cloudflare is connected to the repo and publishes
+  every push to `origin/main`. Do not run `wrangler deploy`, `pnpm deploy`, or
+  `pnpm dlx wrangler ...`; a feature branch or PR does not deploy.
 - Static export (`output: "export"`): no route handlers, server actions, ISR, or
   optimized `next/image`. Anything server-shaped breaks the deploy, not the build.
-- The custom domain is declared in `wrangler.toml`, so a deploy attaches it.
+- The custom domain is declared in `wrangler.toml`.
 - `.github/workflows/ci.yml` only runs on pushes to `main` and on pull requests.
   A push to a feature branch runs nothing.

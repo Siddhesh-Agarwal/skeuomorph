@@ -42,9 +42,9 @@ A full 1:1 reskin of shadcn/ui's standard components with realistic materials
   - `public/r/` is generated and gitignored; it is published as `/r/`
 - Hosting: Cloudflare Workers static assets serving a Next.js static export
   (`output: "export"`) from `out/`. No server script, no Pages project. The
-  custom domain is declared in `wrangler.toml`, so a deploy attaches it. Gate is
-  `pnpm verify` locally plus `wrangler deploy`; GitHub Actions stays as a second
-  opinion for when the repo is pushed.
+  Worker is connected to the repo, so a push to `origin/main` builds and
+  publishes automatically; never deploy by hand. Gate is `pnpm verify` locally;
+  GitHub Actions mirrors it.
 
 ## Architecture
 
@@ -107,8 +107,8 @@ changed, nothing else. Work in batches of 4–6 components, and for each batch:
   verified, `shadcn build` emits `public/r/registry.json` for an empty registry
 - [x] CI: lint, typecheck, tests, registry validation, build — `pnpm verify`
   runs the whole chain, GitHub Actions mirrors it
-- [x] Cloudflare serves the static export — `wrangler deploy` uploads `out/` to
-  the Workers static-assets deployment; `https://skeuomorph.siddhesh.cc/r/registry.json`
+- [x] Cloudflare serves the static export — the Worker is connected to the repo
+  and publishes `out/` on every push to `main`; `https://skeuomorph.siddhesh.cc/r/registry.json`
   answers 200, `/` answers 200, unknown paths answer 404
 
 **Exit:** `pnpm verify` green; the deploy is live and serves `/r/registry.json`;
@@ -200,9 +200,9 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 - **Base UI gaps:** not every shadcn component has a Base UI primitive. Decide per component in the milestone that includes it.
 - **Upstream drift:** Base UI is shadcn's default base now, so its components change under us. Pin the CLI version and re-diff every component on upgrade.
 - **Registry addresses:** cross-component dependencies use the hosted URL, so a
-  broken deploy breaks installs. Deploy the empty registry before Milestone 2 so
-  every install test runs against a real URL, and add versioned paths
-  (`/r/v1/…`) if that ever feels fragile.
+  broken deploy breaks installs. The registry publishes with `main`, so every
+  install test runs against the live URL; add versioned paths (`/r/v1/…`) if
+  that ever feels fragile.
 - **Silent empty items:** `shadcn registry validate` accepts an item with no files. `scripts/registry-lint.mjs` closes that gap; keep it in CI.
 
 ## Out of scope (for now)

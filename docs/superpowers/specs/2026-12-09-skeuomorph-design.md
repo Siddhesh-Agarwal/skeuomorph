@@ -43,7 +43,7 @@ published UI library.
 | Package manager | pnpm, pinned in `packageManager` | Requested |
 | Lint + format | Biome only | Requested; replaces ESLint + Prettier |
 | Addresses | `https://skeuomorph.siddhesh.cc/r/<item>.json` for cross-item deps | Bare names always mean official shadcn; namespaces force consumer setup. The hosted URL needs no repo visibility or owner decision, at the cost of depending on the deploy |
-| Hosting | Cloudflare Workers static assets on a Next.js static export (`out/`) | Docs and registry JSON are both static; Cloudflare folded Pages into Workers, so a Worker with `[assets]` and no script is the supported path |
+| Hosting | Cloudflare Workers static assets on a Next.js static export (`out/`) | Docs and registry JSON are both static; Cloudflare folded Pages into Workers, and the Worker is connected to the repo, so `main` deploys automatically |
 | Build output | `public/r/` → `out/r/`, both gitignored | Artifacts, not source |
 
 ## Token architecture
@@ -135,7 +135,8 @@ scripts/contrast.mjs          WCAG gate over a token-pair manifest
   validate` plus `scripts/registry-lint.mjs`, the contrast gate, `next build`,
   and a parity diff of every component against its pristine upstream copy. One
   command runs them all: `pnpm verify`. GitHub Actions mirrors it; the deploy
-  gate is `pnpm verify` then `wrangler deploy`.
+  gate is `pnpm verify` then a push to `main` — Cloudflare builds and publishes
+  it, never a manual `wrangler deploy`.
 
 ## Parity enforcement
 
