@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "shadcn build && next build",
     "start": "next start",
     "lint": "biome check .",
     "format": "biome check --write --unsafe .",
     "typecheck": "tsc --noEmit",
     "registry:build": "shadcn build",
-    "registry:check": "shadcn registry validate ./registry.json"
+    "registry:check": "shadcn registry validate ./registry.json && node scripts/registry-lint.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
