@@ -22,9 +22,9 @@
   --mat-metal-bg-flat: oklch(0.825 0.004 250);
   --mat-metal-highlight: oklch(0.985 0.002 250 / 70%);
   --mat-metal-shadow: oklch(0.32 0.01 250 / 26%);
-  --mat-metal-edge: oklch(0.66 0.008 250);
+  --mat-metal-edge: oklch(0.52 0.008 250);
   --mat-metal-fg: oklch(0.24 0.006 250);
-  --mat-metal-fg-muted: oklch(0.46 0.006 250);
+  --mat-metal-fg-muted: oklch(0.44 0.006 250);
   --mat-metal-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
 
   /* roles, metal by default */
