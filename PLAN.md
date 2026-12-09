@@ -15,23 +15,58 @@ A full 1:1 reskin of shadcn/ui's standard components with realistic materials
 ## Decisions (fixed)
 
 - Scope: full 1:1 reskin of shadcn's standard component set
-- Primitives: Base UI (`@base-ui/react`), not Radix
+- Primitives: Base UI (`@base-ui/react`). Base UI is shadcn's own default base, so
+  components come from `shadcn init --base base` rather than being ported from Radix.
+- Parity target: shadcn's **Base UI** components, not the Radix-era ones. Base
+  deviates: `render` instead of `asChild` (plus `nativeButton={false}` when the
+  render target is not a button), `Select` requires `items`, `ToggleGroup` uses
+  `multiple`, `Accordion` uses `multiple` with array defaults, `Slider` takes a
+  scalar. Same filenames and `data-slot`s as upstream.
 - Styling: Tailwind CSS v4 + CSS variables
+- Tooling: pnpm, pinned in `packageManager`, plus Biome for lint and format. No
+  ESLint and no Prettier anywhere.
+- Layout: single repo, Next.js app at the root, installable sources in
+  `registry/ui/`. Registry item paths cannot traverse up (`..`), so the component
+  sources have to live under the registry root; the docs app imports the same
+  files the registry ships.
 - Visual direction: realistic materials (metal, leather, glass)
 - Material application: both modes, switchable
   - Single material for all roles (`data-material="metal|leather|glass"`)
   - Mixed (`data-material="mixed"`: controls=metal, containers=leather, overlays=glass)
   - Users can override role mappings in their own CSS
 - Distribution: custom shadcn registry (`registry.json` + `shadcn build`)
+  - name `skeuomorph`, homepage `https://skeuomorph.siddhesh.cc`
+  - install address `Siddhesh-Agarwal/skeuomorph/<item>`; once hosted also
+    `https://skeuomorph.siddhesh.cc/r/<item>.json`
+  - `public/r/` is generated and gitignored
 
 ## Architecture
 
+Repo layout:
+
+```
+app/                          docs + demo (Next 16 App Router)
+registry/ui/<name>.tsx        installable components; the docs app imports these
+registry/theme/skeuomorph.css material tokens, noise, @utility rules
+registry/*/registry.json      per-group index, pulled in by include
+registry.json                 name, homepage, include list
+registry/upstream/            pristine upstream copies for the parity diff
+public/r/                     shadcn build output (gitignored)
+scripts/registry-lint.mjs     rejects items that build but ship nothing
+scripts/contrast.mjs          WCAG gate over a token-pair manifest
+```
+
 Two token layers:
 
-1. **Material tokens**: `--mat-metal-*`, `--mat-leather-*`, `--mat-glass-*`.
-   Each defines: background, noise, highlight, shadow, edge, foreground.
-2. **Role tokens**: `--surface-control`, `--surface-container`, `--surface-overlay`.
-   Components reference ONLY role tokens, never material tokens.
+1. **Material tokens**: `--mat-<material>-bg`, `-bg-flat`, `-noise`, `-highlight`,
+   `-shadow`, `-edge`, `-fg`, `-fg-muted`.
+2. **Role tokens**: `--surface-control`, `--surface-container`, `--surface-overlay`,
+   `--surface-inset`. Components reference ONLY role tokens, never material tokens.
+
+Role tokens are mapped in four CSS blocks (`[data-material="metal"]`,
+`"leather"`, `"glass"`, `"mixed"`). components use three Tailwind v4 `@utility`
+classes — `surface-control`, `surface-container`, `surface-overlay` — so
+component class strings stay short and the system lives in one file.
 
 Global rules:
 
@@ -42,13 +77,27 @@ Global rules:
 - Honor `prefers-reduced-motion` and `prefers-contrast`.
 - Adding a new material requires zero component changes.
 
+## Reskin method (Milestones 2–6)
+
+Every component is upstream's file with class strings and `cva` variant values
+changed, nothing else. Work in batches of 4–6 components, and for each batch:
+
+1. Copy the pristine upstream file into `registry/upstream/` before touching it.
+2. Restyle `registry/ui/<name>.tsx` against role tokens only.
+3. Parity diff: anything changed outside class strings and variant values is a bug.
+4. Contrast check on the batch's surfaces and states.
+5. Install the batch into a throwaway shadcn project and diff the installed files.
+
 ## Milestone 0: Repo and tooling
 
-- [ ] Monorepo or single repo structure decided and documented
-- [ ] TypeScript, ESLint, Prettier, Tailwind v4 configured
-- [ ] Demo/docs app scaffolded (Next.js or Vite)
-- [ ] shadcn registry skeleton (`registry.json`) builds with zero components
-- [ ] CI: lint, typecheck, build
+- [x] Monorepo or single repo structure decided and documented — single repo,
+  Next.js app at the root, sources in `registry/ui/`
+  (`docs/superpowers/specs/2026-12-09-skeuomorph-design.md`)
+- [x] TypeScript, Biome, Tailwind v4 configured (no ESLint, no Prettier)
+- [x] Demo/docs app scaffolded — Next.js 16 App Router on Base UI (`base-nova` preset)
+- [x] shadcn registry skeleton (`registry.json`) builds with zero components —
+  verified, `shadcn build` emits `public/r/registry.json` for an empty registry
+- [x] CI: lint, typecheck, tests, registry validation, build
 
 **Exit:** `build` passes in CI; empty registry builds; demo app runs.
 
@@ -73,6 +122,7 @@ button, input, textarea, label, checkbox, radio-group, switch, toggle, toggle-gr
 - [ ] All variants and sizes match shadcn (e.g. button: default, secondary, destructive, outline, ghost, link)
 - [ ] States: hover, active (pressed), focus-visible, disabled, invalid
 - [ ] Focus ring visible on every material
+- [ ] Parity diff harness (`scripts/parity-check.mjs`) fails CI on any change that is not a class string, a `cva` value or an icon import
 - [ ] Registry entries install into a fresh shadcn project
 
 **Exit:** all components pass contrast checks and keyboard tests; install verified.
@@ -135,6 +185,9 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 - **Performance:** layered shadows and filters are expensive. Use flat variants on large surfaces and limit `backdrop-filter` to overlays.
 - **Scope:** about 50 components x 3 materials x 2 themes. Ship milestones incrementally; do not skip the review gates.
 - **Base UI gaps:** not every shadcn component has a Base UI primitive. Decide per component in the milestone that includes it.
+- **Upstream drift:** Base UI is shadcn's default base now, so its components change under us. Pin the CLI version and re-diff every component on upgrade.
+- **Registry addresses:** cross-component dependencies use the GitHub scheme, so renaming the repo or making it private breaks installs. The hosted `public/r` path is the fallback.
+- **Silent empty items:** `shadcn registry validate` accepts an item with no files. `scripts/registry-lint.mjs` closes that gap; keep it in CI.
 
 ## Out of scope (for now)
 
