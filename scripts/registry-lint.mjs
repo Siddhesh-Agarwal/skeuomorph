@@ -1,35 +1,50 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const isRemote = (value) => /^[a-z]+:\/\//i.test(value);
+
+const escapes = (base, target) => {
+  const relative = path.relative(base, target);
+  return relative.startsWith("..") || path.isAbsolute(relative);
+};
 
 /**
  * Reads a source registry and every registry it includes, and fails on the
  * mistakes `shadcn registry validate` accepts: items without files, files that
- * do not exist, and duplicate item names.
+ * do not exist, duplicate item names, and anything reaching outside the root.
  */
 export async function lintRegistry(registryPath) {
   const root = path.resolve(registryPath);
+  const base = path.dirname(root);
   const problems = [];
   const names = new Map();
+  const visited = new Set();
   let fileCount = 0;
 
   const load = async (file) => {
-    const contents = await readFile(file, "utf8");
-    const registry = JSON.parse(contents);
-    const dir = path.dirname(file);
+    const resolvedFile = path.resolve(file);
+    if (visited.has(resolvedFile)) {
+      problems.push(`Registry includes form a cycle at ${path.relative(base, resolvedFile)}`);
+      return;
+    }
+    visited.add(resolvedFile);
+
+    const registry = JSON.parse(await readFile(resolvedFile, "utf8"));
+    const dir = path.dirname(resolvedFile);
+    const label = path.relative(base, resolvedFile) || resolvedFile;
 
     for (const item of registry.items ?? []) {
       if (!item.name) {
-        problems.push(`${path.relative(process.cwd(), file)}: an item has no name`);
+        problems.push(`${label}: an item has no name`);
         continue;
       }
       if (names.has(item.name)) {
-        problems.push(`duplicate item "${item.name}" in ${path.relative(process.cwd(), file)}`);
+        problems.push(`duplicate item "${item.name}" in ${label}`);
         continue;
       }
-      names.set(item.name, file);
+      names.set(item.name, resolvedFile);
 
       if (!item.files?.length) {
         problems.push(`Item "${item.name}" has no files`);
@@ -37,15 +52,20 @@ export async function lintRegistry(registryPath) {
       }
 
       for (const entry of item.files) {
-        const relative = path.normalize(entry.path ?? "");
-        if (!entry.path || relative.startsWith("..")) {
-          problems.push(`Item "${item.name}" has an invalid file path: ${entry.path}`);
+        if (!entry.path || isRemote(entry.path) || path.isAbsolute(entry.path)) {
+          problems.push(`Item "${item.name}" has an absolute file path: ${entry.path}`);
           continue;
         }
-        const resolved = path.resolve(dir, relative);
+        const resolved = path.resolve(dir, entry.path);
         fileCount += 1;
-        if (!existsSync(resolved)) {
+        if (escapes(base, resolved)) {
+          problems.push(`Item "${item.name}" file escapes the registry root: ${entry.path}`);
+        } else if (!existsSync(resolved)) {
           problems.push(`Item "${item.name}" points at a missing file: ${entry.path}`);
+        } else if (!statSync(resolved).isFile()) {
+          problems.push(
+            `Item "${item.name}" points at something that is not a file: ${entry.path}`,
+          );
         }
       }
     }
@@ -56,8 +76,8 @@ export async function lintRegistry(registryPath) {
         continue;
       }
       const resolved = path.resolve(dir, include);
-      if (resolved.startsWith("..")) {
-        problems.push(`Include must stay inside the registry: ${include}`);
+      if (escapes(base, resolved)) {
+        problems.push(`Include escapes the registry root: ${include}`);
         continue;
       }
       if (!existsSync(resolved)) {
@@ -77,7 +97,8 @@ export async function lintRegistry(registryPath) {
   return { itemCount: names.size, fileCount };
 }
 
-const invokedDirectly = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
+const invokedDirectly =
+  process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (invokedDirectly) {
   try {

@@ -28,3 +28,8 @@ jobs:
       - run: pnpm test
       - run: pnpm registry:check
       - run: pnpm build
+
+      - name: Verify registry artifact
+        run: |
+          test -f public/r/registry.json
+          node -e 'const r = require("./public/r/registry.json"); if (r.name !== "skeuomorph") { console.error("unexpected registry name: " + r.name); process.exit(1) }'

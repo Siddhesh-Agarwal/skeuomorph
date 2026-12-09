@@ -85,3 +85,47 @@ test("follows include files relative to the declaring registry", async () => {
   assert.equal(result.itemCount, 1);
   assert.equal(result.fileCount, 1);
 });
+
+test("rejects an absolute file path", async () => {
+  const root = await project({
+    "registry.json": registry([
+      { name: "button", type: "registry:ui", files: [{ path: "/etc/hostname" }] },
+    ]),
+  });
+
+  await assert.rejects(lintRegistry(path.join(root, "registry.json")), /absolute/i);
+});
+
+test("rejects a directory used as a file", async () => {
+  const root = await project({
+    "registry.json": registry([{ name: "button", type: "registry:ui", files: [{ path: "ui" }] }]),
+    "ui/keep.txt": "x\n",
+  });
+
+  await assert.rejects(lintRegistry(path.join(root, "registry.json")), /not a file/i);
+});
+
+test("rejects an include that escapes the registry root", async () => {
+  const base = await mkdtemp(path.join(tmpdir(), "skeuomorph-escape-"));
+  await mkdir(path.join(base, "inside"), { recursive: true });
+  await writeFile(path.join(base, "outside.json"), JSON.stringify({ items: [] }));
+  const registryPath = path.join(base, "inside", "registry.json");
+  await writeFile(
+    registryPath,
+    JSON.stringify({ name: "test", homepage: "https://test.dev", include: ["../outside.json"] }),
+  );
+
+  await assert.rejects(lintRegistry(registryPath), /escapes the registry root/);
+});
+
+test("rejects a self-including registry instead of recursing forever", async () => {
+  const root = await project({
+    "registry.json": JSON.stringify({
+      name: "test",
+      homepage: "https://test.dev",
+      include: ["registry.json"],
+    }),
+  });
+
+  await assert.rejects(lintRegistry(path.join(root, "registry.json")), /cycle/);
+});

@@ -1,0 +1,4 @@
+# Single-package repo, but pnpm reads engineStrict (and future pnpm settings)
+# from here. pnpm ignores `engine-strict` in .npmrc, so this file is the only
+# place the Node engine guard actually takes effect.
+engineStrict: true
