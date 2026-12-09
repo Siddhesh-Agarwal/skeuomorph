@@ -37,6 +37,7 @@
     }
   },
   "tailwind": {
+    "stylesheet": "./app/globals.css",
     "attributes": ["class", "className"],
     "mergeFunctions": ["cn", "clsx"],
     "variantFunctions": ["cva"]
