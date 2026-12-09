@@ -8,9 +8,9 @@ built on Base UI, distributed via a shadcn registry at
 
 Ship shadcn's Base UI component set with realistic materials while keeping the
 component API, file names, slots and variants identical to upstream. A
-consumer runs `pnpm dlx shadcn@latest add Siddhesh-Agarwal/skeuomorph/button`
-(or the hosted URL equivalent) and gets a drop-in replacement they cannot
-distinguish by API from shadcn's own.
+consumer runs `pnpm dlx shadcn@latest add
+https://skeuomorph.siddhesh.cc/r/button.json` and gets a drop-in replacement
+they cannot distinguish by API from shadcn's own.
 
 The product is the registry, not an npm package. There is no monorepo and no
 published UI library.
@@ -42,8 +42,9 @@ published UI library.
 | Layout | Next.js app at repo root, sources in `registry/ui/` | Registry item paths cannot traverse up (`..`), so components must live under the registry root; the docs app imports the same files the registry ships |
 | Package manager | pnpm, pinned in `packageManager` | Requested |
 | Lint + format | Biome only | Requested; replaces ESLint + Prettier |
-| Addresses | `Siddhesh-Agarwal/skeuomorph/<item>` for cross-item deps, hosted `<url>/<name>.json` advertised later | Bare names always mean official shadcn; namespaces force consumer setup. The GitHub scheme is self-contained and needs no deploy |
-| Build output | `public/r/`, gitignored, generated before `next build` | Artifact, not source |
+| Addresses | `https://skeuomorph.siddhesh.cc/r/<item>.json` for cross-item deps | Bare names always mean official shadcn; namespaces force consumer setup. The hosted URL needs no repo visibility or owner decision, at the cost of depending on the deploy |
+| Hosting | Cloudflare Pages on a Next.js static export (`out/`) | Docs and registry JSON are both static, so there is no server runtime to run and no Workers/OpenNext layer to maintain |
+| Build output | `public/r/` → `out/r/`, both gitignored | Artifacts, not source |
 
 ## Token architecture
 
@@ -88,6 +89,8 @@ registry/theme/skeuomorph.css material tokens, noise, @utility rules
 registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name: skeuomorph, homepage: site
 public/r/                     shadcn build output
+out/                          static export deployed to Cloudflare Pages
+wrangler.toml                 Cloudflare Pages project config
 scripts/contrast.mjs          WCAG gate over a token-pair manifest
 ```
 
@@ -95,12 +98,14 @@ scripts/contrast.mjs          WCAG gate over a token-pair manifest
   `css` (the `@utility` rules and noise data URIs). Every component item
   depends on it.
 - Component items: type `registry:ui`, one file each, depending on the theme
-  item and on peer components via the GitHub address scheme.
+  item and on peer components via the hosted `/r/<item>.json` address.
 - Verified: `shadcn build` succeeds with zero items, and `include`,
   `cssVars` and object-form `css` all survive the build.
-- CI gates: `biome check`, `tsc --noEmit`, `next build`, `shadcn build`,
-  `shadcn registry validate`, `contrast.mjs`, and a parity diff of every
-  component against its pristine upstream copy.
+- CI gates: `biome check`, `tsc --noEmit`, `node --test`, `shadcn registry
+  validate` plus `scripts/registry-lint.mjs`, `next build`, and a parity diff of
+  every component against its pristine upstream copy. One command runs them all:
+  `pnpm verify`. GitHub Actions mirrors it; the real deploy gate is `pnpm verify`
+  then `wrangler pages deploy out`.
 
 ## Parity enforcement
 

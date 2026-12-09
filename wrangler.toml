@@ -1,0 +1,5 @@
+# Cloudflare Pages project. The build runs `pnpm verify`, which lints,
+# typechecks, tests, validates the registry and exports the site into `out/`.
+name = "skeuomorph"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-09"

@@ -23,3 +23,9 @@ public/r/
 *.pem
 npm-debug.log*
 pnpm-debug.log*
+
+# cloudflare
+.wrangler/
+
+# next static export
+out/

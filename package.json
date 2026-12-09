@@ -15,7 +15,9 @@
     "typecheck": "tsc --noEmit",
     "registry:build": "shadcn build",
     "registry:check": "shadcn registry validate ./registry.json && node scripts/registry-lint.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "deploy": "pnpm build && pnpm dlx wrangler pages deploy out",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm registry:check && pnpm build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

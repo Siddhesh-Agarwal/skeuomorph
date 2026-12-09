@@ -36,9 +36,14 @@ A full 1:1 reskin of shadcn/ui's standard components with realistic materials
   - Users can override role mappings in their own CSS
 - Distribution: custom shadcn registry (`registry.json` + `shadcn build`)
   - name `skeuomorph`, homepage `https://skeuomorph.siddhesh.cc`
-  - install address `Siddhesh-Agarwal/skeuomorph/<item>`; once hosted also
-    `https://skeuomorph.siddhesh.cc/r/<item>.json`
-  - `public/r/` is generated and gitignored
+  - install address `https://skeuomorph.siddhesh.cc/r/<item>.json`; the GitHub
+    form (`Siddhesh-Agarwal/skeuomorph/<item>`) only becomes usable after the
+    repo is public, so nothing depends on it
+  - `public/r/` is generated and gitignored; it is published as `/r/`
+- Hosting: Cloudflare Pages serving a Next.js static export (`output: "export"`)
+  into `out/`. No server runtime, no Workers. Gate is `pnpm verify` locally plus
+  a successful `wrangler pages deploy out`; GitHub Actions stays as a second
+  opinion for when the repo is pushed.
 
 ## Architecture
 
@@ -52,6 +57,8 @@ registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name, homepage, include list
 registry/upstream/            pristine upstream copies for the parity diff
 public/r/                     shadcn build output (gitignored)
+out/                          Cloudflare Pages artifact (gitignored)
+wrangler.toml                 Cloudflare Pages project config
 scripts/registry-lint.mjs     rejects items that build but ship nothing
 scripts/contrast.mjs          WCAG gate over a token-pair manifest
 ```
@@ -97,9 +104,12 @@ changed, nothing else. Work in batches of 4–6 components, and for each batch:
 - [x] Demo/docs app scaffolded — Next.js 16 App Router on Base UI (`base-nova` preset)
 - [x] shadcn registry skeleton (`registry.json`) builds with zero components —
   verified, `shadcn build` emits `public/r/registry.json` for an empty registry
-- [x] CI: lint, typecheck, tests, registry validation, build
+- [x] CI: lint, typecheck, tests, registry validation, build — `pnpm verify`
+  runs the whole chain, GitHub Actions mirrors it
+- [ ] Cloudflare Pages serves the static export with `/r/registry.json` reachable
 
-**Exit:** `build` passes in CI; empty registry builds; demo app runs.
+**Exit:** `pnpm verify` green; `wrangler pages deploy out` succeeds and the
+deployed site answers `/r/registry.json`; demo app runs.
 
 ## Milestone 1: Token system and tooling
 
@@ -186,7 +196,10 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 - **Scope:** about 50 components x 3 materials x 2 themes. Ship milestones incrementally; do not skip the review gates.
 - **Base UI gaps:** not every shadcn component has a Base UI primitive. Decide per component in the milestone that includes it.
 - **Upstream drift:** Base UI is shadcn's default base now, so its components change under us. Pin the CLI version and re-diff every component on upgrade.
-- **Registry addresses:** cross-component dependencies use the GitHub scheme, so renaming the repo or making it private breaks installs. The hosted `public/r` path is the fallback.
+- **Registry addresses:** cross-component dependencies use the hosted URL, so a
+  broken deploy breaks installs. Deploy the empty registry before Milestone 2 so
+  every install test runs against a real URL, and add versioned paths
+  (`/r/v1/…`) if that ever feels fragile.
 - **Silent empty items:** `shadcn registry validate` accepts an item with no files. `scripts/registry-lint.mjs` closes that gap; keep it in CI.
 
 ## Out of scope (for now)
