@@ -1,0 +1,65 @@
+/*
+ * Skeuomorph material tokens.
+ *
+ * Two layers:
+ *   1. --mat-<material>-*  raw material values, per theme.
+ *   2. --surface-*        role tokens components use. They are remapped per
+ *                         material below; nothing in a component may reference
+ *                         a --mat-* token directly.
+ *
+ * Metal is the default material, declared in :root, so no [data-material="metal"]
+ * block is needed. Other materials only remap the role tokens.
+ *
+ * Recipes (--surface-image-*, --surface-shadow-*) are derived from role tokens
+ * only, so they are declared once here and never per material.
+ */
+
+:root {
+  --light-angle: 105deg;
+
+  /* metal, light */
+  --mat-metal-bg: oklch(0.855 0.004 250);
+  --mat-metal-bg-flat: oklch(0.825 0.004 250);
+  --mat-metal-highlight: oklch(0.985 0.002 250 / 70%);
+  --mat-metal-shadow: oklch(0.32 0.01 250 / 26%);
+  --mat-metal-edge: oklch(0.66 0.008 250);
+  --mat-metal-fg: oklch(0.24 0.006 250);
+  --mat-metal-fg-muted: oklch(0.46 0.006 250);
+  --mat-metal-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+
+  /* roles, metal by default */
+  --surface-control: var(--mat-metal-bg);
+  --surface-control-fg: var(--mat-metal-fg);
+  --surface-control-fg-muted: var(--mat-metal-fg-muted);
+  --surface-container: var(--mat-metal-bg-flat);
+  --surface-container-fg: var(--mat-metal-fg);
+  --surface-container-fg-muted: var(--mat-metal-fg-muted);
+  --surface-overlay: var(--mat-metal-bg);
+  --surface-overlay-fg: var(--mat-metal-fg);
+  --surface-overlay-fg-muted: var(--mat-metal-fg-muted);
+  --surface-inset: var(--mat-metal-bg-flat);
+  --surface-edge: var(--mat-metal-edge);
+  --surface-highlight: var(--mat-metal-highlight);
+  --surface-shadow: var(--mat-metal-shadow);
+  --surface-noise: var(--mat-metal-noise);
+
+  /* recipes: same for every material and theme */
+  --surface-image-raised:
+    var(--surface-noise),
+    linear-gradient(var(--light-angle), var(--surface-highlight), transparent 46%);
+  --surface-image-flat:
+    var(--surface-noise),
+    linear-gradient(
+      var(--light-angle),
+      color-mix(in oklab, var(--surface-highlight) 45%, transparent),
+      transparent 62%
+    );
+  --surface-image-inset:
+    var(--surface-noise),
+    linear-gradient(calc(var(--light-angle) + 180deg), var(--surface-shadow), transparent 62%);
+  --surface-shadow-raised:
+    inset 0 1px 0 var(--surface-highlight), 0 1px 2px var(--surface-shadow),
+    0 0 0 1px var(--surface-edge);
+  --surface-shadow-flat: inset 0 1px 0 var(--surface-highlight), 0 0 0 1px var(--surface-edge);
+  --surface-shadow-inset: inset 0 2px 4px var(--surface-shadow), 0 1px 0 var(--surface-highlight);
+}

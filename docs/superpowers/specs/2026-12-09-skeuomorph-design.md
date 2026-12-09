@@ -80,12 +80,40 @@ fallback for engines without CSS trig.
 Flat variants (`bg-flat`) are mandatory on large surfaces: card, table,
 sidebar, sheet, dialog body. `backdrop-filter` appears only on overlays.
 
+## Theme distribution (verified)
+
+Tested against shadcn CLI 4.24.1 in a throwaway Vite project before committing to
+a mechanism:
+
+- `cssVars` survives the install, and the CLI **generates** the Tailwind mapping
+  itself: every key gets `--color-<key>: var(--<key>)` in `@theme inline`. So a
+  token named `surface-control` automatically yields `bg-surface-control`,
+  `text-surface-control` and `border-surface-control` for consumers.
+- `css` with plain selector keys survives (`.mat-raised`, `[data-material="x"]`).
+- `css` with `@utility` survives.
+- `css` with an `@theme inline` block **fails**: a declaration whose property
+  starts with `--` is serialised without its colon, so PostCSS dies on
+  `Unknown word var`. Never ship `@theme inline` inside a registry item's `css`.
+
+Consequences for this design:
+
+- Role tokens must all appear in `cssVars` (even when their value is a `var()`
+  reference) so the CLI generates their color utilities.
+- Composite surface strings live in `registry/lib/surface.ts`, shipped as a
+  `registry:lib` item, instead of in CSS. That removes the need to serialise a
+  stylesheet into JSON.
+- `css` is only used for `[data-material]` role remaps, which is the shape the
+  serialiser handles correctly.
+- The CLI also emits `--color-light-angle: var(--light-angle)`, a harmless
+  by-product of treating every `cssVars` key as a colour.
+
 ## Registry mechanics
 
 ```
 app/                          docs + demo (Next 16 App Router)
 registry/ui/<name>.tsx        installable components; docs imports these
-registry/theme/skeuomorph.css material tokens, noise, @utility rules
+registry/theme/skeuomorph.css material + role tokens and surface recipes
+registry/lib/surface.ts       the surface class strings components compose with
 registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name: skeuomorph, homepage: site
 public/r/                     shadcn build output
