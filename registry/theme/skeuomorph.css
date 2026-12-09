@@ -1,65 +1,342 @@
 /*
  * Skeuomorph material tokens.
  *
- * Two layers:
+ * Three layers, in order:
  *   1. --mat-<material>-*  raw material values, per theme.
- *   2. --surface-*        role tokens components use. They are remapped per
- *                         material below; nothing in a component may reference
- *                         a --mat-* token directly.
+ *   2. --mat-*            the active material, aliased per [data-material].
+ *   3. --surface-<role>-*  role tokens components use. Nothing in a component
+ *                          may reference a --mat-* token directly.
  *
- * Metal is the default material, declared in :root, so no [data-material="metal"]
- * block is needed. Other materials only remap the role tokens.
+ * Metal is the default, declared in :root, so no [data-material="metal"] block
+ * is needed. "mixed" maps each role to a different material.
  *
- * Recipes (--surface-image-*, --surface-shadow-*) are derived from role tokens
- * only, so they are declared once here and never per material.
+ * Recipes (--surface-image-*, --surface-shadow-*) are declared once and read
+ * the role tokens, so adding a material never touches them.
  */
+
+/* -------------------------------------------------------------------------
+ * 1. Material values
+ * ---------------------------------------------------------------------- */
 
 :root {
   --light-angle: 105deg;
 
-  /* metal, light */
+  /* state tints, theme-level: they sit over any material */
+  --surface-state-hover: oklch(1 0 0 / 8%);
+  --surface-state-pressed: oklch(0 0 0 / 3%);
+  --surface-state-invalid: oklch(0.577 0.245 27.325 / 10%);
+  --surface-state-invalid-edge: oklch(0.44 0.19 27.325);
+  --surface-state-disabled-opacity: 0.5;
+
+  /* motion: components read these instead of hardcoding durations */
+  --surface-transition-duration: 140ms;
+  --surface-transition-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* metal, light: brushed aluminium */
   --mat-metal-bg: oklch(0.855 0.004 250);
   --mat-metal-bg-flat: oklch(0.825 0.004 250);
+  --mat-metal-bg-overlay: oklch(0.855 0.004 250);
   --mat-metal-highlight: oklch(0.985 0.002 250 / 70%);
   --mat-metal-shadow: oklch(0.32 0.01 250 / 26%);
-  --mat-metal-edge: oklch(0.52 0.008 250);
+  --mat-metal-edge: oklch(0.5 0.008 250);
   --mat-metal-fg: oklch(0.24 0.006 250);
-  --mat-metal-fg-muted: oklch(0.44 0.006 250);
+  --mat-metal-fg-muted: oklch(0.42 0.006 250);
   --mat-metal-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  --mat-metal-filter: none;
+  --mat-metal-focus: oklch(0.4 0.01 250);
 
-  /* roles, metal by default */
-  --surface-control: var(--mat-metal-bg);
+  /* leather, light: tan saddle leather */
+  --mat-leather-bg: oklch(0.78 0.042 68);
+  --mat-leather-bg-flat: oklch(0.74 0.042 68);
+  --mat-leather-bg-overlay: oklch(0.78 0.042 68);
+  --mat-leather-highlight: oklch(0.95 0.02 75 / 45%);
+  --mat-leather-shadow: oklch(0.35 0.04 55 / 32%);
+  --mat-leather-edge: oklch(0.46 0.04 60);
+  --mat-leather-fg: oklch(0.22 0.03 52);
+  --mat-leather-fg-muted: oklch(0.32 0.03 55);
+  --mat-leather-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+  --mat-leather-filter: none;
+  --mat-leather-focus: oklch(0.38 0.05 55);
+
+  /* glass, light: cool frosted panel */
+  --mat-glass-bg: oklch(0.96 0.008 240 / 70%);
+  --mat-glass-bg-flat: oklch(0.94 0.008 240 / 55%);
+  --mat-glass-bg-overlay: oklch(0.98 0.006 240 / 75%);
+  --mat-glass-highlight: oklch(1 0 0 / 85%);
+  --mat-glass-shadow: oklch(0.35 0.01 250 / 20%);
+  --mat-glass-edge: oklch(0.48 0.012 250 / 90%);
+  --mat-glass-fg: oklch(0.22 0.005 250);
+  --mat-glass-fg-muted: oklch(0.4 0.005 250);
+  --mat-glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  --mat-glass-filter: blur(12px) saturate(160%);
+  --mat-glass-focus: oklch(0.4 0.01 250);
+}
+
+.dark {
+  /* state tints, dark */
+  --surface-state-hover: oklch(1 0 0 / 2%);
+  --surface-state-pressed: oklch(0 0 0 / 10%);
+  --surface-state-invalid: oklch(0.704 0.191 22.216 / 8%);
+  --surface-state-invalid-edge: oklch(0.82 0.13 22.216);
+
+  /* metal, dark: gunmetal */
+  --mat-metal-bg: oklch(0.34 0.005 250);
+  --mat-metal-bg-flat: oklch(0.3 0.005 250);
+  --mat-metal-bg-overlay: oklch(0.34 0.005 250);
+  --mat-metal-highlight: oklch(0.92 0.004 250 / 20%);
+  --mat-metal-shadow: oklch(0.1 0.01 250 / 60%);
+  --mat-metal-edge: oklch(0.72 0.008 250);
+  --mat-metal-fg: oklch(0.95 0.004 250);
+  --mat-metal-fg-muted: oklch(0.86 0.005 250);
+  --mat-metal-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+  --mat-metal-filter: none;
+  --mat-metal-focus: oklch(0.78 0.01 250);
+
+  /* leather, dark: oxblood-brown */
+  --mat-leather-bg: oklch(0.35 0.035 55);
+  --mat-leather-bg-flat: oklch(0.31 0.035 55);
+  --mat-leather-bg-overlay: oklch(0.35 0.035 55);
+  --mat-leather-highlight: oklch(0.9 0.02 70 / 18%);
+  --mat-leather-shadow: oklch(0.12 0.02 50 / 55%);
+  --mat-leather-edge: oklch(0.73 0.035 60);
+  --mat-leather-fg: oklch(0.95 0.015 75);
+  --mat-leather-fg-muted: oklch(0.86 0.02 70);
+  --mat-leather-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+  --mat-leather-filter: none;
+  --mat-leather-focus: oklch(0.8 0.02 70);
+
+  /* glass, dark: smoked panel */
+  --mat-glass-bg: oklch(1 0 0 / 9%);
+  --mat-glass-bg-flat: oklch(1 0 0 / 7%);
+  --mat-glass-bg-overlay: oklch(1 0 0 / 8%);
+  --mat-glass-highlight: oklch(1 0 0 / 25%);
+  --mat-glass-shadow: oklch(0 0 0 / 50%);
+  --mat-glass-edge: oklch(1 0 0 / 55%);
+  --mat-glass-fg: oklch(0.96 0 0);
+  --mat-glass-fg-muted: oklch(0.89 0 0);
+  --mat-glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  --mat-glass-filter: blur(12px) saturate(160%);
+  --mat-glass-focus: oklch(0.78 0.01 250);
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Active material
+ * ---------------------------------------------------------------------- */
+
+:root {
+  --mat-bg: var(--mat-metal-bg);
+  --mat-bg-flat: var(--mat-metal-bg-flat);
+  --mat-bg-overlay: var(--mat-metal-bg-overlay);
+  --mat-fg: var(--mat-metal-fg);
+  --mat-fg-muted: var(--mat-metal-fg-muted);
+  --mat-edge: var(--mat-metal-edge);
+  --mat-highlight: var(--mat-metal-highlight);
+  --mat-shadow: var(--mat-metal-shadow);
+  --mat-noise: var(--mat-metal-noise);
+  --mat-filter: var(--mat-metal-filter);
+  --mat-focus: var(--mat-metal-focus);
+}
+
+[data-material="leather"] {
+  --mat-bg: var(--mat-leather-bg);
+  --mat-bg-flat: var(--mat-leather-bg-flat);
+  --mat-bg-overlay: var(--mat-leather-bg-overlay);
+  --mat-fg: var(--mat-leather-fg);
+  --mat-fg-muted: var(--mat-leather-fg-muted);
+  --mat-edge: var(--mat-leather-edge);
+  --mat-highlight: var(--mat-leather-highlight);
+  --mat-shadow: var(--mat-leather-shadow);
+  --mat-noise: var(--mat-leather-noise);
+  --mat-filter: var(--mat-leather-filter);
+  --mat-focus: var(--mat-leather-focus);
+}
+
+[data-material="glass"] {
+  --mat-bg: var(--mat-glass-bg);
+  --mat-bg-flat: var(--mat-glass-bg-flat);
+  --mat-bg-overlay: var(--mat-glass-bg-overlay);
+  --mat-fg: var(--mat-glass-fg);
+  --mat-fg-muted: var(--mat-glass-fg-muted);
+  --mat-edge: var(--mat-glass-edge);
+  --mat-highlight: var(--mat-glass-highlight);
+  --mat-shadow: var(--mat-glass-shadow);
+  --mat-noise: var(--mat-glass-noise);
+  --mat-filter: var(--mat-glass-filter);
+  --mat-focus: var(--mat-glass-focus);
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Roles
+ * ---------------------------------------------------------------------- */
+
+:root {
+  --surface-control-bg: var(--mat-bg);
+  --surface-control-fg: var(--mat-fg);
+  --surface-control-fg-muted: var(--mat-fg-muted);
+  --surface-control-edge: var(--mat-edge);
+  --surface-control-highlight: var(--mat-highlight);
+  --surface-control-shadow: var(--mat-shadow);
+  --surface-control-noise: var(--mat-noise);
+  --surface-control-filter: var(--mat-filter);
+  --surface-focus-ring: var(--mat-focus);
+
+  --surface-container-bg: var(--mat-bg-flat);
+  --surface-container-fg: var(--mat-fg);
+  --surface-container-fg-muted: var(--mat-fg-muted);
+  --surface-container-edge: var(--mat-edge);
+  --surface-container-highlight: var(--mat-highlight);
+  --surface-container-shadow: var(--mat-shadow);
+  --surface-container-noise: var(--mat-noise);
+  --surface-container-filter: var(--mat-filter);
+
+  --surface-overlay-bg: var(--mat-bg-overlay);
+  --surface-overlay-fg: var(--mat-fg);
+  --surface-overlay-fg-muted: var(--mat-fg-muted);
+  --surface-overlay-edge: var(--mat-edge);
+  --surface-overlay-highlight: var(--mat-highlight);
+  --surface-overlay-shadow: var(--mat-shadow);
+  --surface-overlay-noise: var(--mat-noise);
+  --surface-overlay-filter: var(--mat-filter);
+
+  --surface-inset-bg: var(--mat-bg-flat);
+  --surface-inset-fg: var(--mat-fg);
+  --surface-inset-fg-muted: var(--mat-fg-muted);
+  --surface-inset-edge: var(--mat-edge);
+  --surface-inset-highlight: var(--mat-highlight);
+  --surface-inset-shadow: var(--mat-shadow);
+  --surface-inset-noise: var(--mat-noise);
+  --surface-inset-filter: var(--mat-filter);
+}
+
+/* mixed: metal controls, leather containers, glass overlays. */
+[data-material="mixed"] {
+  --surface-control-bg: var(--mat-metal-bg);
   --surface-control-fg: var(--mat-metal-fg);
   --surface-control-fg-muted: var(--mat-metal-fg-muted);
-  --surface-container: var(--mat-metal-bg-flat);
-  --surface-container-fg: var(--mat-metal-fg);
-  --surface-container-fg-muted: var(--mat-metal-fg-muted);
-  --surface-overlay: var(--mat-metal-bg);
-  --surface-overlay-fg: var(--mat-metal-fg);
-  --surface-overlay-fg-muted: var(--mat-metal-fg-muted);
-  --surface-inset: var(--mat-metal-bg-flat);
-  --surface-edge: var(--mat-metal-edge);
-  --surface-highlight: var(--mat-metal-highlight);
-  --surface-shadow: var(--mat-metal-shadow);
-  --surface-noise: var(--mat-metal-noise);
+  --surface-control-edge: var(--mat-metal-edge);
+  --surface-control-highlight: var(--mat-metal-highlight);
+  --surface-control-shadow: var(--mat-metal-shadow);
+  --surface-control-noise: var(--mat-metal-noise);
+  --surface-control-filter: var(--mat-metal-filter);
 
-  /* recipes: same for every material and theme */
+  --surface-container-bg: var(--mat-leather-bg-flat);
+  --surface-container-fg: var(--mat-leather-fg);
+  --surface-container-fg-muted: var(--mat-leather-fg-muted);
+  --surface-container-edge: var(--mat-leather-edge);
+  --surface-container-highlight: var(--mat-leather-highlight);
+  --surface-container-shadow: var(--mat-leather-shadow);
+  --surface-container-noise: var(--mat-leather-noise);
+  --surface-container-filter: var(--mat-leather-filter);
+
+  --surface-overlay-bg: var(--mat-glass-bg-overlay);
+  --surface-overlay-fg: var(--mat-glass-fg);
+  --surface-overlay-fg-muted: var(--mat-glass-fg-muted);
+  --surface-overlay-edge: var(--mat-glass-edge);
+  --surface-overlay-highlight: var(--mat-glass-highlight);
+  --surface-overlay-shadow: var(--mat-glass-shadow);
+  --surface-overlay-noise: var(--mat-glass-noise);
+  --surface-overlay-filter: var(--mat-glass-filter);
+
+  --surface-inset-bg: var(--mat-metal-bg-flat);
+  --surface-inset-fg: var(--mat-metal-fg);
+  --surface-inset-fg-muted: var(--mat-metal-fg-muted);
+  --surface-inset-edge: var(--mat-metal-edge);
+  --surface-inset-highlight: var(--mat-metal-highlight);
+  --surface-inset-shadow: var(--mat-metal-shadow);
+  --surface-inset-noise: var(--mat-metal-noise);
+  --surface-inset-filter: var(--mat-metal-filter);
+  --surface-focus-ring: var(--mat-metal-focus);
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Recipes
+ * ---------------------------------------------------------------------- */
+
+:root {
   --surface-image-raised:
-    var(--surface-noise),
-    linear-gradient(var(--light-angle), var(--surface-highlight), transparent 46%);
+    var(--surface-control-noise),
+    linear-gradient(var(--light-angle), var(--surface-control-highlight), transparent 46%);
   --surface-image-flat:
-    var(--surface-noise),
+    var(--surface-container-noise),
     linear-gradient(
       var(--light-angle),
-      color-mix(in oklab, var(--surface-highlight) 45%, transparent),
+      color-mix(in oklab, var(--surface-container-highlight) 45%, transparent),
       transparent 62%
     );
+  --surface-image-overlay:
+    var(--surface-overlay-noise),
+    linear-gradient(var(--light-angle), var(--surface-overlay-highlight), transparent 42%);
   --surface-image-inset:
-    var(--surface-noise),
-    linear-gradient(calc(var(--light-angle) + 180deg), var(--surface-shadow), transparent 62%);
+    var(--surface-inset-noise),
+    linear-gradient(calc(var(--light-angle) + 180deg), var(--surface-inset-shadow), transparent 62%);
+
   --surface-shadow-raised:
-    inset 0 1px 0 var(--surface-highlight), 0 1px 2px var(--surface-shadow),
-    0 0 0 1px var(--surface-edge);
-  --surface-shadow-flat: inset 0 1px 0 var(--surface-highlight), 0 0 0 1px var(--surface-edge);
-  --surface-shadow-inset: inset 0 2px 4px var(--surface-shadow), 0 1px 0 var(--surface-highlight);
+    inset 0 1px 0 var(--surface-control-highlight), 0 1px 2px var(--surface-control-shadow),
+    0 0 0 1px var(--surface-control-edge);
+  --surface-shadow-flat:
+    inset 0 1px 0 var(--surface-container-highlight), 0 0 0 1px var(--surface-container-edge);
+  --surface-shadow-overlay:
+    inset 0 1px 0 var(--surface-overlay-highlight), 0 8px 24px var(--surface-overlay-shadow),
+    0 0 0 1px var(--surface-overlay-edge);
+  --surface-shadow-inset:
+    inset 0 2px 4px var(--surface-inset-shadow), 0 1px 0 var(--surface-inset-highlight);
+
+  /* control states: the tint layer sits above the material gradient */
+  --surface-image-raised-hover:
+    var(--surface-control-noise),
+    linear-gradient(var(--surface-state-hover), var(--surface-state-hover)),
+    linear-gradient(var(--light-angle), var(--surface-control-highlight), transparent 46%);
+  --surface-image-raised-pressed:
+    var(--surface-control-noise),
+    linear-gradient(var(--surface-state-pressed), var(--surface-state-pressed)),
+    linear-gradient(var(--light-angle), var(--surface-control-highlight), transparent 46%);
+  --surface-image-raised-invalid:
+    var(--surface-control-noise),
+    linear-gradient(var(--surface-state-invalid), var(--surface-state-invalid)),
+    linear-gradient(var(--light-angle), var(--surface-control-highlight), transparent 46%);
+
+  --surface-shadow-raised-pressed:
+    inset 0 2px 4px var(--surface-control-shadow), 0 0 0 1px var(--surface-control-edge);
+  --surface-shadow-raised-invalid:
+    inset 0 1px 0 var(--surface-control-highlight), 0 1px 2px var(--surface-control-shadow),
+    0 0 0 1px var(--surface-state-invalid-edge);
+}
+
+/* -------------------------------------------------------------------------
+ * 5. User preferences
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --surface-transition-duration: 0ms;
+  }
+}
+
+/* High contrast: opaque glass, no grain, neutral text, stronger rims. */
+@media (prefers-contrast: more) {
+  :root {
+    --mat-fg: oklch(0.16 0 0);
+    --mat-fg-muted: oklch(0.28 0 0);
+    --mat-edge: oklch(0.35 0 0);
+    --mat-focus: oklch(0.3 0 0);
+    --mat-noise: none;
+    --mat-filter: none;
+
+    --mat-glass-bg: oklch(0.97 0.004 240);
+    --mat-glass-bg-flat: oklch(0.95 0.004 240);
+    --mat-glass-bg-overlay: oklch(0.99 0.004 240);
+    --mat-glass-edge: oklch(0.35 0.01 250);
+  }
+
+  .dark {
+    --mat-fg: oklch(0.98 0 0);
+    --mat-fg-muted: oklch(0.9 0 0);
+    --mat-edge: oklch(0.8 0 0);
+    --mat-focus: oklch(0.85 0 0);
+
+    --mat-glass-bg: oklch(0.22 0 0);
+    --mat-glass-bg-flat: oklch(0.18 0 0);
+    --mat-glass-bg-overlay: oklch(0.26 0 0);
+    --mat-glass-edge: oklch(0.85 0 0);
+  }
 }

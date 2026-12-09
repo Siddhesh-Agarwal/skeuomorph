@@ -2,5 +2,6 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "skeuomorph",
   "homepage": "https://skeuomorph.siddhesh.cc",
+  "include": ["registry/theme/registry.json"],
   "items": []
 }

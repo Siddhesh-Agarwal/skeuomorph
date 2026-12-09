@@ -48,71 +48,73 @@ published UI library.
 
 ## Token architecture
 
-Two layers. Components reference only role tokens.
+Three layers. Components reference only role tokens.
 
-**Material tokens** (`--mat-<material>-*`): `bg`, `bg-flat`, `noise`,
-`highlight`, `shadow`, `edge`, `fg`, `fg-muted`.
+**Material tokens** (`--mat-<material>-*`): `bg`, `bg-flat`, `bg-overlay`,
+`noise`, `highlight`, `shadow`, `edge`, `fg`, `fg-muted`, `filter`, `focus`.
+`filter` is `none` for metal and leather, `blur(12px) saturate(160%)` for glass.
 
-**Role tokens** (`--surface-*`): `control`, `container`, `overlay`, `inset`.
-Four CSS blocks map materials onto roles:
+**Active material** (`--mat-*`): one alias layer remapped by
+`[data-material="leather"]` and `[data-material="glass"]`; `:root` defaults to
+metal. A single material maps every role to itself.
 
-```css
-[data-material="metal"] { --surface-control: …; --surface-container: …; /* etc */ }
-[data-material="leather"] { … }
-[data-material="glass"] { … }
-[data-material="mixed"] { … }
-```
+**Role tokens** (`--surface-<role>-*`): `control`, `container`, `overlay` and
+`inset`, each with `bg`, `fg`, `fg-muted`, `edge`, `highlight`, `shadow`,
+`noise` and `filter`; plus `--surface-focus-ring`.
 
-A single material maps all roles to itself; containers get `bg-flat`.
-`mixed` maps control→metal, container→leather, overlay→glass. Users override
-role mappings in their own CSS; adding a material is one token block plus one
-role block, with no component change.
+`:root` maps roles to the active material aliases. `mixed` overrides the role
+tokens directly: control→metal, container→leather, overlay→glass, inset→metal.
+A theme swap only changes `--mat-<material>-*` values; it never touches roles.
+Adding a material is one material block plus one alias block, with no component
+change.
 
-Components use three Tailwind v4 `@utility` classes — `surface-control`,
-`surface-container`, `surface-overlay` — plus `data-[pressed]:surface-inset`.
-The utility definitions live in the theme CSS registry item. This keeps
-component class strings short and leaves one file to edit for the system.
+Recipes (`--surface-image-raised|flat|overlay|inset`,
+`--surface-shadow-raised|flat|overlay|inset`) are declared once and read role
+tokens. State variants (`--surface-image-raised-hover|pressed|invalid`,
+`--surface-shadow-raised-pressed|invalid`) layer theme-level tints
+(`--surface-state-*`) over the material gradient, so states work on every
+material.
+
+Surface class strings live in `registry/lib/surface.ts` and reference only role
+tokens; they ship as a `registry:lib` item. Components never name a material
+token.
 
 `--light-angle` is a single variable driving gradient direction everywhere.
-Shadow offsets use `calc(cos(var(--light-angle)) * Npx)` with a static
-fallback for engines without CSS trig.
-
 Flat variants (`bg-flat`) are mandatory on large surfaces: card, table,
-sidebar, sheet, dialog body. `backdrop-filter` appears only on overlays.
+sidebar, sheet, dialog body. Glass surfaces get `backdrop-filter` through
+`--surface-*-filter`; metal and leather set it to `none`.
+
+`prefers-reduced-motion` sets `--surface-transition-duration: 0ms`.
+`prefers-contrast: more` drops grain and blur, makes glass opaque, neutralises
+text to near-black/near-white and strengthens rims and focus rings.
 
 ## Theme distribution (verified)
 
-Tested against shadcn CLI 4.24.1 in a throwaway Vite project before committing to
-a mechanism:
+Tested against shadcn CLI 4.24.1 in a throwaway Vite project:
 
-- `cssVars` survives the install, and the CLI **generates** the Tailwind mapping
-  itself: every key gets `--color-<key>: var(--<key>)` in `@theme inline`. So a
-  token named `surface-control` automatically yields `bg-surface-control`,
-  `text-surface-control` and `border-surface-control` for consumers.
-- `css` with plain selector keys survives (`.mat-raised`, `[data-material="x"]`).
+- `cssVars` survives and the CLI generates `--color-<key>: var(--<key>)` for
+  every key. Useful only if components use `bg-surface-*`; ours use
+  `bg-[color:var(--surface-*)]`, so generated color utilities are not required.
+- `css` with plain selector keys survives (`:root`, `[data-material="x"]`).
 - `css` with `@utility` survives.
-- `css` with an `@theme inline` block **fails**: a declaration whose property
-  starts with `--` is serialised without its colon, so PostCSS dies on
-  `Unknown word var`. Never ship `@theme inline` inside a registry item's `css`.
+- `css` with an `@theme inline` block fails: a `--` declaration loses its colon
+  and PostCSS dies with `Unknown word var`.
+- `css` is a flat `selector → declarations` record, so it cannot express
+  `@media` blocks. Reduced-motion and high-contrast overrides have no lossless
+  representation there.
 
-Consequences for this design:
-
-- Role tokens must all appear in `cssVars` (even when their value is a `var()`
-  reference) so the CLI generates their color utilities.
-- Composite surface strings live in `registry/lib/surface.ts`, shipped as a
-  `registry:lib` item, instead of in CSS. That removes the need to serialise a
-  stylesheet into JSON.
-- `css` is only used for `[data-material]` role remaps, which is the shape the
-  serialiser handles correctly.
-- The CLI also emits `--color-light-angle: var(--light-angle)`, a harmless
-  by-product of treating every `cssVars` key as a colour.
+Decision: the theme ships as one `registry:file` (type `registry:theme`, target
+`styles/skeuomorph.css`) containing the whole token layer. Consumers add one
+`@import` to their global stylesheet. One source of truth, and the media
+queries travel with it; `cssVars`/`css` would force a second, partial copy. The
+demo imports the same file, so what is reviewed is exactly what ships.
 
 ## Registry mechanics
 
 ```
 app/                          docs + demo (Next 16 App Router)
 registry/ui/<name>.tsx        installable components; docs imports these
-registry/theme/skeuomorph.css material + role tokens and surface recipes
+registry/theme/skeuomorph.css material + role tokens, recipes, preferences
 registry/lib/surface.ts       the surface class strings components compose with
 registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name: skeuomorph, homepage: site
@@ -122,18 +124,18 @@ wrangler.toml                 Cloudflare Worker config: static assets + custom d
 scripts/contrast.mjs          WCAG gate over a token-pair manifest
 ```
 
-- Theme item: type `registry:theme`, carrying `cssVars` (light + dark) and
-  `css` (the `@utility` rules and noise data URIs). Every component item
-  depends on it.
+- Theme item: type `registry:theme`, one file targeting
+  `styles/skeuomorph.css`. Every component item depends on it via
+  `https://skeuomorph.siddhesh.cc/r/theme.json`.
 - Component items: type `registry:ui`, one file each, depending on the theme
   item and on peer components via the hosted `/r/<item>.json` address.
-- Verified: `shadcn build` succeeds with zero items, and `include`,
-  `cssVars` and object-form `css` all survive the build.
+- Verified: `shadcn build` succeeds with the theme item, and a local install
+  lands `styles/skeuomorph.css` in the consumer project.
 - CI gates: `biome check`, `tsc --noEmit`, `node --test`, `shadcn registry
-  validate` plus `scripts/registry-lint.mjs`, `next build`, and a parity diff of
-  every component against its pristine upstream copy. One command runs them all:
-  `pnpm verify`. GitHub Actions mirrors it; the real deploy gate is `pnpm verify`
-  then `wrangler pages deploy out`.
+  validate` plus `scripts/registry-lint.mjs`, the contrast gate, `next build`,
+  and a parity diff of every component against its pristine upstream copy. One
+  command runs them all: `pnpm verify`. GitHub Actions mirrors it; the deploy
+  gate is `pnpm verify` then `wrangler deploy`.
 
 ## Parity enforcement
 

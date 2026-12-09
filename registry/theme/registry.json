@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "skeuomorph",
+  "homepage": "https://skeuomorph.siddhesh.cc",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Skeuomorph theme",
+      "description": "Metal, leather and glass material tokens with light and dark values.",
+      "files": [
+        {
+          "path": "skeuomorph.css",
+          "type": "registry:file",
+          "target": "styles/skeuomorph.css"
+        }
+      ]
+    }
+  ]
+}

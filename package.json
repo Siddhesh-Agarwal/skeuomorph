@@ -17,7 +17,8 @@
     "registry:check": "shadcn registry validate ./registry.json && node scripts/registry-lint.mjs",
     "test": "node --test",
     "deploy": "pnpm build && pnpm dlx wrangler deploy",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm registry:check && pnpm build"
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm registry:check && pnpm contrast && pnpm build",
+    "contrast": "node scripts/contrast.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

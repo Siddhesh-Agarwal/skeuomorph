@@ -116,14 +116,14 @@ demo app runs.
 
 ## Milestone 1: Token system and tooling
 
-- [ ] Material tokens for metal, leather, glass (light + dark)
-- [ ] Role tokens and `data-material` switching (single and mixed modes)
-- [ ] `--light-angle` driven highlights and shadows
-- [ ] SVG noise/texture utilities (no raster images)
-- [ ] Flat variants for large surfaces
-- [ ] Demo shell: material switcher (metal / leather / glass / mixed) and light/dark toggle
-- [ ] Contrast checker script (WCAG AA) over material x theme x state; fails CI on violation
-- [ ] Reduced-motion and high-contrast handling
+- [x] Material tokens for metal, leather, glass (light + dark)
+- [x] Role tokens and `data-material` switching (single and mixed modes)
+- [x] `--light-angle` driven highlights and shadows
+- [x] SVG noise/texture utilities (no raster images)
+- [x] Flat variants for large surfaces
+- [x] Demo shell: material switcher (metal / leather / glass / mixed) and light/dark toggle
+- [x] Contrast checker script (WCAG AA) over material x theme x state; fails CI on violation
+- [x] Reduced-motion and high-contrast handling
 
 **Exit:** a token-only test page renders all materials in both themes; contrast script runs in CI.
 **Review gate:** show token definitions for one material before building the rest.

@@ -22,6 +22,9 @@ the Next app in `app/` is docs and demo, not the product.
 - `pnpm format` — Biome, and it must keep `--write --unsafe`. Class sorting is an
   unsafe fix only; `pnpm lint` is read-only and will report unsorted classes.
 - `pnpm deploy` — build, then `wrangler deploy` (static assets, no server script).
+- `pnpm contrast` — WCAG gate over every material × theme × surface × state.
+  Grain is modelled at its mean alpha, not the extreme pixel; do not "tighten"
+  it to the extreme or all visible texture fails.
 
 Traps:
 
@@ -64,10 +67,13 @@ Traps:
 - Restyling changes class strings and `cva` values only. Keep filenames, prop
   names, `data-slot`s and markup identical to upstream; stash the pristine file in
   `registry/upstream/` before editing it.
-- Components reference role tokens (`--surface-control`, `--surface-container`,
-  `--surface-overlay`, `--surface-inset`) and never material tokens
-  (`--mat-*`). Role mapping lives in the theme CSS; adding a material must not
-  touch a component.
+- Components reference role tokens (`--surface-<role>-bg`, `-fg`, `-fg-muted`,
+  `-edge`, `-highlight`, `-shadow`, `-noise`, `-filter`) and never material
+  tokens (`--mat-*`). Role mapping lives in the theme CSS; adding a material
+  must not touch a component.
+- The theme ships as `registry/theme/skeuomorph.css` (a `registry:theme` file
+  item), not `cssVars`: registry `css` is a flat selector map and cannot carry
+  `@media` blocks, which the reduced-motion and high-contrast rules need.
 - No raster textures. Noise is SVG `feTurbulence` in a data URI.
 
 ## Deploy and CI
