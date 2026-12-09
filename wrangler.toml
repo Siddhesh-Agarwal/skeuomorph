@@ -1,5 +1,13 @@
-# Cloudflare Pages project. The build runs `pnpm verify`, which lints,
-# typechecks, tests, validates the registry and exports the site into `out/`.
+# Cloudflare Workers static assets. `pnpm verify` lints, typechecks, tests,
+# validates the registry and exports the site into `out/`; `wrangler deploy`
+# serves that directory. There is no server script.
 name = "skeuomorph"
-pages_build_output_dir = "out"
 compatibility_date = "2026-12-09"
+
+[assets]
+directory = "./out"
+not_found_handling = "404-page"
+
+[[routes]]
+pattern = "skeuomorph.siddhesh.cc"
+custom_domain = true

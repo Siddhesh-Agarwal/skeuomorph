@@ -43,7 +43,7 @@ published UI library.
 | Package manager | pnpm, pinned in `packageManager` | Requested |
 | Lint + format | Biome only | Requested; replaces ESLint + Prettier |
 | Addresses | `https://skeuomorph.siddhesh.cc/r/<item>.json` for cross-item deps | Bare names always mean official shadcn; namespaces force consumer setup. The hosted URL needs no repo visibility or owner decision, at the cost of depending on the deploy |
-| Hosting | Cloudflare Pages on a Next.js static export (`out/`) | Docs and registry JSON are both static, so there is no server runtime to run and no Workers/OpenNext layer to maintain |
+| Hosting | Cloudflare Workers static assets on a Next.js static export (`out/`) | Docs and registry JSON are both static; Cloudflare folded Pages into Workers, so a Worker with `[assets]` and no script is the supported path |
 | Build output | `public/r/` → `out/r/`, both gitignored | Artifacts, not source |
 
 ## Token architecture
@@ -89,8 +89,8 @@ registry/theme/skeuomorph.css material tokens, noise, @utility rules
 registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name: skeuomorph, homepage: site
 public/r/                     shadcn build output
-out/                          static export deployed to Cloudflare Pages
-wrangler.toml                 Cloudflare Pages project config
+out/                          static export deployed to Cloudflare Workers
+wrangler.toml                 Cloudflare Worker config: static assets + custom domain
 scripts/contrast.mjs          WCAG gate over a token-pair manifest
 ```
 

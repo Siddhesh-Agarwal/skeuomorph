@@ -16,7 +16,7 @@
     "registry:build": "shadcn build",
     "registry:check": "shadcn registry validate ./registry.json && node scripts/registry-lint.mjs",
     "test": "node --test",
-    "deploy": "pnpm build && pnpm dlx wrangler pages deploy out",
+    "deploy": "pnpm build && pnpm dlx wrangler deploy",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm registry:check && pnpm build"
   },
   "dependencies": {

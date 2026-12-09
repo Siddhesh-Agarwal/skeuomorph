@@ -40,9 +40,10 @@ A full 1:1 reskin of shadcn/ui's standard components with realistic materials
     form (`Siddhesh-Agarwal/skeuomorph/<item>`) only becomes usable after the
     repo is public, so nothing depends on it
   - `public/r/` is generated and gitignored; it is published as `/r/`
-- Hosting: Cloudflare Pages serving a Next.js static export (`output: "export"`)
-  into `out/`. No server runtime, no Workers. Gate is `pnpm verify` locally plus
-  a successful `wrangler pages deploy out`; GitHub Actions stays as a second
+- Hosting: Cloudflare Workers static assets serving a Next.js static export
+  (`output: "export"`) from `out/`. No server script, no Pages project. The
+  custom domain is declared in `wrangler.toml`, so a deploy attaches it. Gate is
+  `pnpm verify` locally plus `wrangler deploy`; GitHub Actions stays as a second
   opinion for when the repo is pushed.
 
 ## Architecture
@@ -57,8 +58,8 @@ registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name, homepage, include list
 registry/upstream/            pristine upstream copies for the parity diff
 public/r/                     shadcn build output (gitignored)
-out/                          Cloudflare Pages artifact (gitignored)
-wrangler.toml                 Cloudflare Pages project config
+out/                          static export deployed to Cloudflare (gitignored)
+wrangler.toml                 Cloudflare Worker config: static assets + custom domain
 scripts/registry-lint.mjs     rejects items that build but ship nothing
 scripts/contrast.mjs          WCAG gate over a token-pair manifest
 ```
@@ -106,10 +107,12 @@ changed, nothing else. Work in batches of 4–6 components, and for each batch:
   verified, `shadcn build` emits `public/r/registry.json` for an empty registry
 - [x] CI: lint, typecheck, tests, registry validation, build — `pnpm verify`
   runs the whole chain, GitHub Actions mirrors it
-- [ ] Cloudflare Pages serves the static export with `/r/registry.json` reachable
+- [x] Cloudflare serves the static export — `wrangler deploy` uploads `out/` to
+  the Workers static-assets deployment; `https://skeuomorph.siddhesh.cc/r/registry.json`
+  answers 200, `/` answers 200, unknown paths answer 404
 
-**Exit:** `pnpm verify` green; `wrangler pages deploy out` succeeds and the
-deployed site answers `/r/registry.json`; demo app runs.
+**Exit:** `pnpm verify` green; the deploy is live and serves `/r/registry.json`;
+demo app runs.
 
 ## Milestone 1: Token system and tooling
 
