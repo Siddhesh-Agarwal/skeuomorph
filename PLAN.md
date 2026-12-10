@@ -134,11 +134,11 @@ demo app runs.
 
 button, input, textarea, label, checkbox, radio-group, switch, toggle, toggle-group
 
-- [ ] All variants and sizes match shadcn (e.g. button: default, secondary, destructive, outline, ghost, link)
-- [ ] States: hover, active (pressed), focus-visible, disabled, invalid
-- [ ] Focus ring visible on every surface
-- [ ] Parity diff harness (`scripts/parity-check.mjs`) fails CI on any change that is not a class string, a `cva` value or an icon import
-- [ ] Registry entries install into a fresh shadcn project
+- [x] All variants and sizes match shadcn (e.g. button: default, secondary, destructive, outline, ghost, link)
+- [x] States: hover, active (pressed), focus-visible, disabled, invalid
+- [x] Focus ring visible on every surface
+- [x] Parity diff harness (`scripts/parity-check.mjs`) fails CI on any change that is not a class string, a `cva` value or an icon import
+- [x] Registry entries install into a fresh shadcn project
 
 **Exit:** all components pass contrast checks and keyboard tests; install verified.
 
