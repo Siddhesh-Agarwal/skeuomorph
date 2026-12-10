@@ -1,0 +1,141 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "dependencies": ["cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "dependencies": ["cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "lucide-react", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/surface.json",
+        "https://skeuomorph.siddhesh.cc/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

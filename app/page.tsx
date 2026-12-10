@@ -1,6 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { surface } from "@/registry/lib/surface";
+import { Button } from "@/registry/ui/button";
+import { Checkbox } from "@/registry/ui/checkbox";
+import { Input } from "@/registry/ui/input";
+import { Label as FieldLabel } from "@/registry/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group";
+import { Switch } from "@/registry/ui/switch";
+import { Textarea } from "@/registry/ui/textarea";
+import { Toggle } from "@/registry/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@/registry/ui/toggle-group";
 import { ThemeToggle } from "./theme-toggle";
 
 const roles = [
@@ -144,6 +153,96 @@ export default function Home() {
               {size.name}
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-sm font-medium tracking-wider uppercase">Buttons</h2>
+          <p className="text-sm opacity-70">
+            Every variant is the same leather, cut differently: raised, flat, engraved or bare.
+          </p>
+        </div>
+        <div className={cn(surface.container, "flex flex-col gap-4 rounded-xl p-6")}>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>Default</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="destructive">Destructive</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="link">Link</Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm">Small</Button>
+            <Button>Default</Button>
+            <Button size="lg">Large</Button>
+            <Button size="icon" aria-label="Icon button">
+              +
+            </Button>
+            <Button disabled>Disabled</Button>
+            <Button variant="destructive" aria-invalid>
+              Invalid
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-sm font-medium tracking-wider uppercase">Fields and toggles</h2>
+          <p className="text-sm opacity-70">
+            Inputs sit in a stitched well. Checked controls are stamped with the same dark leather,
+            so the state reads without color alone.
+          </p>
+        </div>
+        <div className={cn(surface.container, "grid gap-6 rounded-xl p-6 sm:grid-cols-2")}>
+          <div className="flex flex-col gap-2">
+            <FieldLabel htmlFor="demo-name">Name</FieldLabel>
+            <Input id="demo-name" placeholder="Ada Lovelace" />
+          </div>
+          <div className="flex flex-col gap-2">
+            <FieldLabel htmlFor="demo-invalid">Email</FieldLabel>
+            <Input id="demo-invalid" aria-invalid defaultValue="not-an-email" />
+          </div>
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <FieldLabel htmlFor="demo-notes">Notes</FieldLabel>
+            <Textarea id="demo-notes" placeholder="A leather-bound ledger" />
+          </div>
+          <div className="flex flex-col gap-3">
+            <FieldLabel htmlFor="demo-check">
+              <Checkbox id="demo-check" defaultChecked />
+              Checkbox
+            </FieldLabel>
+            <FieldLabel htmlFor="demo-switch">
+              <Switch id="demo-switch" defaultChecked />
+              Switch
+            </FieldLabel>
+            <div className="flex items-center gap-2">
+              <Toggle aria-label="Toggle bold">B</Toggle>
+              <Toggle variant="outline" aria-label="Toggle outline">
+                O
+              </Toggle>
+              <ToggleGroup defaultValue={["left"]} aria-label="Alignment">
+                <ToggleGroupItem value="left">Left</ToggleGroupItem>
+                <ToggleGroupItem value="center">Center</ToggleGroupItem>
+                <ToggleGroupItem value="right">Right</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+          </div>
+          <RadioGroup defaultValue="standard" aria-label="Shipping">
+            <FieldLabel htmlFor="ship-standard">
+              <RadioGroupItem id="ship-standard" value="standard" />
+              Standard
+            </FieldLabel>
+            <FieldLabel htmlFor="ship-express">
+              <RadioGroupItem id="ship-express" value="express" />
+              Express
+            </FieldLabel>
+            <FieldLabel htmlFor="ship-disabled">
+              <RadioGroupItem id="ship-disabled" value="disabled" disabled />
+              Unavailable
+            </FieldLabel>
+          </RadioGroup>
         </div>
       </section>
 

@@ -107,7 +107,8 @@
     inset 0 1px 0 var(--surface-overlay-highlight), 0 12px 32px var(--surface-overlay-shadow),
     0 0 0 1px var(--surface-overlay-edge);
   --surface-shadow-inset:
-    inset 0 2px 4px var(--surface-inset-shadow), 0 1px 0 var(--surface-inset-highlight);
+    inset 0 2px 4px var(--surface-inset-shadow), 0 1px 0 var(--surface-inset-highlight),
+    0 0 0 1px var(--surface-inset-edge);
 
   /* control states: the tint layer sits above the leather gradient */
   --surface-image-raised-hover:
@@ -122,6 +123,15 @@
     var(--surface-control-noise),
     linear-gradient(var(--surface-state-invalid), var(--surface-state-invalid)),
     linear-gradient(var(--light-angle), var(--surface-control-highlight), transparent 46%);
+
+  --surface-image-flat-hover:
+    var(--surface-container-noise),
+    linear-gradient(var(--surface-state-hover), var(--surface-state-hover)),
+    linear-gradient(
+      var(--light-angle),
+      color-mix(in oklab, var(--surface-container-highlight) 45%, transparent),
+      transparent 62%
+    );
 
   --surface-shadow-raised-pressed:
     inset 0 2px 4px var(--surface-control-shadow), 0 0 0 1px var(--surface-control-edge);
@@ -180,6 +190,16 @@
   border-radius: inherit;
   filter: drop-shadow(0 1px 0 rgb(0 0 0 / 18%));
   pointer-events: none;
+}
+
+/*
+ * Input and textarea are replaced elements: they render no pseudo-element, so
+ * the seam is drawn with an inset outline instead. It follows the radius.
+ */
+input.skeu-surface-inset,
+textarea.skeu-surface-inset {
+  outline: var(--skeu-stitch-width, 1px) dashed var(--skeu-stitch-color, var(--mat-leather-stitch));
+  outline-offset: calc(-1 * (var(--skeu-stitch-offset, 2px) + 1px));
 }
 
 .skeu-surface-control,

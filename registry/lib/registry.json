@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "surface",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "surface.ts",
+          "type": "registry:lib",
+          "target": "components/surface.ts"
+        }
+      ]
+    }
+  ]
+}

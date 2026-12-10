@@ -104,12 +104,14 @@ function importTokens(statement) {
   const tokens = tokenize(statement);
   return tokens
     .map((token, index) => {
-      if (token.type !== "string") return token.value;
+      if (token.type !== "string")
+        return [";", ",", "type"].includes(token.value) ? "" : token.value;
       const previous = tokens[index - 1];
       const isModule =
         previous?.type === "word" && (previous.value === "from" || previous.value === "import");
       return isModule ? `module:${mapModule(token.value)}` : CLASS;
     })
+    .filter(Boolean)
     .join(" ");
 }
 
@@ -126,7 +128,8 @@ export function normalize(source) {
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
     if (token.type !== "string") {
-      output.push(token.value);
+      // Semicolons and trailing commas are formatter decisions, not structure.
+      if (token.value !== ";" && token.value !== ",") output.push(token.value);
       continue;
     }
 

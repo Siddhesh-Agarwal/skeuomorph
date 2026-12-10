@@ -326,6 +326,11 @@ export function evaluate(tokens = readTokens()) {
       check(`${material}/${theme}/danger/rest`, danger, rest, TEXT);
       check(`${material}/${theme}/danger/invalid`, danger, invalid, TEXT);
 
+      const well = role.inset.background;
+      const wellInvalid = composite(state.invalid, well);
+      check(`${material}/${theme}/danger/inset`, danger, well, TEXT);
+      check(`${material}/${theme}/danger/inset-invalid`, danger, wellInvalid, TEXT);
+
       const checked = composite(state.checked, rest);
       check(`${material}/${theme}/checked/fg`, checkedFg, checked, TEXT);
       check(`${material}/${theme}/checked/stitch`, checkedStitch, checked, NON_TEXT);

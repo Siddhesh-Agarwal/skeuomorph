@@ -81,5 +81,5 @@ test("the committed theme passes the gate", () => {
 test("danger and checked patches are part of the gate", () => {
   const { checked } = evaluate();
   // 46 role pairs + 4 danger pairs + 4 checked pairs (two themes each).
-  assert.ok(checked >= 54);
+  assert.ok(checked >= 58);
 });
