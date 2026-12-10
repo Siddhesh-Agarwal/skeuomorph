@@ -25,30 +25,30 @@ export function ThemeToggle() {
 
   return (
     <fieldset
-      className={cn(
-        surface.container,
-        "flex w-fit shrink-0 flex-wrap items-center gap-1 px-3 py-2",
-      )}
+      className={cn(surface.container, "flex w-fit shrink-0 items-center gap-3 rounded-lg p-3")}
     >
       <legend className="sr-only">Theme</legend>
-      <span aria-hidden="true" className="mr-1 text-xs tracking-wider uppercase opacity-70">
+      <span aria-hidden="true" className="text-xs tracking-wider uppercase opacity-70">
         Theme
       </span>
-      {themes.map((name) => (
-        <button
-          aria-pressed={theme === name}
-          className={cn(
-            surface.control,
-            "rounded-md px-3 py-1 text-sm capitalize",
-            theme === name && "ring-2 ring-[color:var(--surface-focus-ring)]",
-          )}
-          key={name}
-          onClick={() => chooseTheme(name)}
-          type="button"
-        >
-          {name}
-        </button>
-      ))}
+      <div className="flex items-center gap-1">
+        {themes.map((name) => (
+          <button
+            aria-pressed={theme === name}
+            className={cn(
+              "rounded-md px-3 py-1 text-sm capitalize transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--surface-focus-ring)]",
+              theme === name
+                ? "bg-[color:var(--surface-control-bg)] text-[color:var(--surface-control-fg)] shadow-[var(--surface-shadow-raised)]"
+                : "text-[color:var(--surface-container-fg-muted)] hover:bg-[color:var(--surface-state-hover)] hover:text-[color:var(--surface-container-fg)]",
+            )}
+            key={name}
+            onClick={() => chooseTheme(name)}
+            type="button"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
     </fieldset>
   );
 }
