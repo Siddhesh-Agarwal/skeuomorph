@@ -1,0 +1,127 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { checkParity } from "./parity-check.mjs";
+
+const upstream = `
+"use client"
+
+import { Example as ExamplePrimitive } from "@base-ui/react/example"
+import { cn } from "cn"
+
+import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
+
+function Example({ className, ...props }: ExamplePrimitive.Props) {
+  return (
+    <ExamplePrimitive.Root
+      data-slot="example"
+      className={cn("peer flex size-4 border border-input", className)}
+      {...props}
+    >
+      <ExamplePrimitive.Indicator data-slot="example-indicator">
+        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" />
+      </ExamplePrimitive.Indicator>
+    </ExamplePrimitive.Root>
+  )
+}
+
+export { Example }
+`;
+
+const restyled = `
+"use client"
+
+import { CheckIcon } from "lucide-react"
+import { Example as ExamplePrimitive } from "@base-ui/react/example"
+import { cn } from "cn"
+
+function Example({ className, ...props }: ExamplePrimitive.Props) {
+  return (
+    <ExamplePrimitive.Root
+      data-slot="example"
+      className={cn("relative skeu-surface bg-[color:var(--surface-control-bg)]", className)}
+      {...props}
+    >
+      <ExamplePrimitive.Indicator data-slot="example-indicator">
+        <CheckIcon />
+      </ExamplePrimitive.Indicator>
+    </ExamplePrimitive.Root>
+  )
+}
+
+export { Example }
+`;
+
+const cvaUpstream = `
+import { cva } from "class-variance-authority"
+
+const variants = cva("base classes", {
+  variants: {
+    variant: { default: "bg-primary", ghost: "hover:bg-muted" },
+    size: { default: "h-8", sm: "h-7" },
+  },
+  defaultVariants: { variant: "default", size: "default" },
+})
+`;
+
+const cvaRestyled = `
+import { cva } from "class-variance-authority"
+
+const variants = cva("leather classes", {
+  variants: {
+    variant: { default: "bg-[color:var(--surface-control-bg)]", ghost: "hover:underline" },
+    size: { default: "h-8", sm: "h-7" },
+  },
+  defaultVariants: { variant: "default", size: "default" },
+})
+`;
+
+test("identical files have parity", () => {
+  assert.deepEqual(checkParity(upstream, upstream).problems, []);
+});
+
+test("class strings and cva values may change", () => {
+  assert.deepEqual(checkParity(upstream, restyled).problems, []);
+  assert.deepEqual(checkParity(cvaUpstream, cvaRestyled).problems, []);
+});
+
+test("a changed data-slot is a parity break", () => {
+  const shipped = restyled.replace('data-slot="example-indicator"', 'data-slot="example-dot"');
+  const { ok, problems } = checkParity(upstream, shipped);
+  assert.equal(ok, false);
+  assert.match(problems.join("\n"), /example-dot|example-indicator/);
+});
+
+test("a renamed prop is a parity break", () => {
+  const shipped = restyled.replace("{ className, ...props }", "{ classNames, ...props }");
+  const { ok, problems } = checkParity(upstream, shipped);
+  assert.equal(ok, false);
+  assert.match(problems.join("\n"), /classNames|className/);
+});
+
+test("an added element is a parity break", () => {
+  const shipped = restyled.replace("<CheckIcon />", '<span data-slot="extra"><CheckIcon /></span>');
+  const { ok, problems } = checkParity(upstream, shipped);
+  assert.equal(ok, false);
+  assert.ok(problems.length > 0);
+});
+
+test("a changed variant key is a parity break", () => {
+  const shipped = cvaRestyled.replace("ghost: ", "quiet: ");
+  assert.equal(checkParity(cvaUpstream, shipped).ok, false);
+});
+
+test("a changed default variant is a parity break", () => {
+  const shipped = cvaRestyled.replace('size: "default"', 'size: "sm"');
+  assert.equal(checkParity(cvaUpstream, shipped).ok, false);
+});
+
+test("an unrelated import change is a parity break", () => {
+  const shipped = restyled.replace('"@base-ui/react/example"', '"@base-ui/react/other"');
+  assert.equal(checkParity(upstream, shipped).ok, false);
+});
+
+test("a missing pristine upstream copy is reported by the CLI, not silently ignored", async () => {
+  const { missingUpstream } = await import("./parity-check.mjs");
+  const result = missingUpstream(["button"], ["input"]);
+  assert.deepEqual(result, ["button"]);
+});
