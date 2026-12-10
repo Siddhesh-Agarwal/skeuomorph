@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const TEXT = 4.5;
 const NON_TEXT = 3;
 
-const MATERIALS = ["metal", "leather", "glass"];
+const MATERIALS = ["leather"];
 const THEMES = ["light", "dark"];
 const ROLES = ["control", "container", "overlay", "inset"];
 const STATES = [
@@ -29,12 +29,9 @@ const STATES = [
   { name: "invalid", tint: "invalid", edge: "invalid" },
 ];
 
-// Which material each role uses. "mixed" is the only one that differs.
+// Which material each role uses. Leather is currently the only one.
 const ROLE_MATERIAL = {
-  metal: { control: "metal", container: "metal", overlay: "metal", inset: "metal" },
   leather: { control: "leather", container: "leather", overlay: "leather", inset: "leather" },
-  glass: { control: "glass", container: "glass", overlay: "glass", inset: "glass" },
-  mixed: { control: "metal", container: "leather", overlay: "glass", inset: "metal" },
 };
 
 const ROLE_TOKEN = {
@@ -277,7 +274,7 @@ export function evaluate(tokens = readTokens()) {
       MATERIALS.map((material) => [material, materialTokens(vars, material)]),
     );
 
-    for (const material of [...MATERIALS, "mixed"]) {
+    for (const material of MATERIALS) {
       const roleMaterial = ROLE_MATERIAL[material];
       const role = {};
 

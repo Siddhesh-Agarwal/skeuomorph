@@ -74,6 +74,6 @@ test("a close pair fails AA", () => {
 
 test("the committed theme passes the gate", () => {
   const { checked, failures } = evaluate();
-  assert.ok(checked > 100);
+  assert.ok(checked >= 46);
   assert.deepEqual(failures, []);
 });

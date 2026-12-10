@@ -1,7 +1,7 @@
 # PLAN.md: Skeuomorphic shadcn
 
-A full 1:1 reskin of shadcn/ui's standard components with realistic materials
-(brushed metal, leather, glass), built on Base UI, distributed as a shadcn registry.
+A full 1:1 reskin of shadcn/ui's standard components in realistic leather,
+built on Base UI, distributed as a shadcn registry.
 
 ## Working agreement (for the coding agent)
 
@@ -29,11 +29,10 @@ A full 1:1 reskin of shadcn/ui's standard components with realistic materials
   `registry/ui/`. Registry item paths cannot traverse up (`..`), so the component
   sources have to live under the registry root; the docs app imports the same
   files the registry ships.
-- Visual direction: realistic materials (metal, leather, glass)
-- Material application: both modes, switchable
-  - Single material for all roles (`data-material="metal|leather|glass"`)
-  - Mixed (`data-material="mixed"`: controls=metal, containers=leather, overlays=glass)
-  - Users can override role mappings in their own CSS
+- Visual direction: realistic leather
+- Material application: one leather system for every role, in light and dark.
+  Consumers can remap role tokens in their own CSS; there is no runtime
+  material switcher.
 - Distribution: custom shadcn registry (`registry.json` + `shadcn build`)
   - name `skeuomorph`, homepage `https://skeuomorph.siddhesh.cc`
   - install address `https://skeuomorph.siddhesh.cc/r/<item>.json`; the GitHub
@@ -53,7 +52,7 @@ Repo layout:
 ```
 app/                          docs + demo (Next 16 App Router)
 registry/ui/<name>.tsx        installable components; the docs app imports these
-registry/theme/skeuomorph.css material tokens, noise, @utility rules
+registry/theme/skeuomorph.css leather tokens, noise, stitched seam
 registry/*/registry.json      per-group index, pulled in by include
 registry.json                 name, homepage, include list
 registry/upstream/            pristine upstream copies for the parity diff
@@ -66,24 +65,26 @@ scripts/contrast.mjs          WCAG gate over a token-pair manifest
 
 Two token layers:
 
-1. **Material tokens**: `--mat-<material>-bg`, `-bg-flat`, `-noise`, `-highlight`,
-   `-shadow`, `-edge`, `-fg`, `-fg-muted`.
-2. **Role tokens**: `--surface-control`, `--surface-container`, `--surface-overlay`,
-   `--surface-inset`. Components reference ONLY role tokens, never material tokens.
+1. **Leather tokens**: `--mat-leather-bg`, `-bg-flat`, `-bg-overlay`, `-noise`,
+   `-highlight`, `-shadow`, `-edge`, `-fg`, `-fg-muted`, `-stitch`, `-focus`.
+2. **Role tokens**: `--surface-control-*`, `--surface-container-*`,
+   `--surface-overlay-*`, `--surface-inset-*`. Components reference ONLY role
+   tokens, never leather tokens.
 
-Role tokens are mapped in four CSS blocks (`[data-material="metal"]`,
-`"leather"`, `"glass"`, `"mixed"`). components use three Tailwind v4 `@utility`
-classes — `surface-control`, `surface-container`, `surface-overlay` — so
-component class strings stay short and the system lives in one file.
+Roles are declared once in `:root` and overridden in `.dark`.
+`registry/lib/surface.ts` carries the surface class strings and the
+`skeu-surface-<role>` markers; the theme draws the stitched seam on
+`.skeu-surface::before`.
 
 Global rules:
 
 - One light source: a single `--light-angle` variable drives all highlights and shadows.
-- `backdrop-filter` only on overlays.
-- Large surfaces (card, table, sidebar) use a flat variant of the material.
-- Light and dark mode for every material.
+- Every surface gets a stitched seam: 1px inside controls, 2px inside panels.
+- No `backdrop-filter`; overlays use the deeper leather and a 32px shadow.
+- Large surfaces (card, table, sidebar) use the flat variant.
+- Light and dark mode.
 - Honor `prefers-reduced-motion` and `prefers-contrast`.
-- Adding a new material requires zero component changes.
+- Consumers can remap role tokens without touching a component.
 
 ## Reskin method (Milestones 2–6)
 
@@ -116,17 +117,18 @@ demo app runs.
 
 ## Milestone 1: Token system and tooling
 
-- [x] Material tokens for metal, leather, glass (light + dark)
-- [x] Role tokens and `data-material` switching (single and mixed modes)
+- [x] Leather tokens (light + dark)
+- [x] Role tokens for control, container, overlay and inset
 - [x] `--light-angle` driven highlights and shadows
 - [x] SVG noise/texture utilities (no raster images)
+- [x] Stitched seam inside every surface, following rounded corners
 - [x] Flat variants for large surfaces
-- [x] Demo shell: material switcher (metal / leather / glass / mixed) and light/dark toggle
-- [x] Contrast checker script (WCAG AA) over material x theme x state; fails CI on violation
+- [x] Demo shell: light/dark toggle
+- [x] Contrast checker script (WCAG AA) over leather x theme x state; fails CI on violation
 - [x] Reduced-motion and high-contrast handling
 
-**Exit:** a token-only test page renders all materials in both themes; contrast script runs in CI.
-**Review gate:** show token definitions for one material before building the rest.
+**Exit:** a token-only test page renders leather in both themes; contrast script runs in CI.
+**Review gate:** show the leather token definitions before building components.
 
 ## Milestone 2: Core controls
 
@@ -134,7 +136,7 @@ button, input, textarea, label, checkbox, radio-group, switch, toggle, toggle-gr
 
 - [ ] All variants and sizes match shadcn (e.g. button: default, secondary, destructive, outline, ghost, link)
 - [ ] States: hover, active (pressed), focus-visible, disabled, invalid
-- [ ] Focus ring visible on every material
+- [ ] Focus ring visible on every surface
 - [ ] Parity diff harness (`scripts/parity-check.mjs`) fails CI on any change that is not a class string, a `cva` value or an icon import
 - [ ] Registry entries install into a fresh shadcn project
 
@@ -154,17 +156,17 @@ select, combobox, slider, progress, field/form, input-otp, number input (if in s
 
 dialog, alert-dialog, sheet, drawer, popover, tooltip, hover-card, dropdown-menu, context-menu, menubar
 
-- [ ] Glass material on overlays with `backdrop-filter`; fallback for browsers without support
+- [ ] Overlays use the deeper leather overlay and stronger elevation; no backdrop blur
 - [ ] Focus trapping and escape behavior unchanged from Base UI
 - [ ] Performance check: no dropped frames opening a dialog on a mid-range device
 
-**Exit:** overlay demo page passes contrast and a11y checks in all materials.
+**Exit:** overlay demo page passes contrast and a11y checks in both themes.
 
 ## Milestone 5: Navigation and containers
 
 tabs, accordion, collapsible, card, separator, scroll-area, navigation-menu, breadcrumb, pagination, sidebar, resizable
 
-- [ ] Containers use `--surface-container` (leather in mixed mode)
+- [ ] Containers use the flat container role
 - [ ] Flat variants on large surfaces (card, sidebar)
 - [ ] Tabs and navigation states look physical but stay readable
 
@@ -176,7 +178,7 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 
 - [ ] Use Base UI where it has an equivalent; otherwise follow shadcn's own library choice
 - [ ] Table and list rendering stays fast with 1,000+ rows (flat variant)
-- [ ] Chart colors work on every material and theme
+- [ ] Chart colors work in both themes
 
 **Exit:** dashboard demo renders all components; performance budget met.
 
@@ -184,8 +186,8 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 
 - [ ] Every component installs via `npx shadcn add <registry-url>/<name>` into a fresh project
 - [ ] Registry dependencies and CSS variables auto-installed
-- [ ] Docs site: install, theming, adding a material, overriding role mappings
-- [ ] Live preview page per component, per material
+- [ ] Docs site: install, theming, overriding role tokens
+- [ ] Live preview page per component, per theme
 - [ ] Accessibility audit (axe + manual keyboard and screen-reader pass)
 - [ ] Versioning, changelog, license, README
 - [ ] Public release
@@ -195,8 +197,8 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 ## Risks
 
 - **Contrast:** realistic textures hurt text legibility. Mitigate with the CI contrast checker from Milestone 1.
-- **Performance:** layered shadows and filters are expensive. Use flat variants on large surfaces and limit `backdrop-filter` to overlays.
-- **Scope:** about 50 components x 3 materials x 2 themes. Ship milestones incrementally; do not skip the review gates.
+- **Performance:** layered shadows and grain are expensive. Use flat variants on large surfaces and keep effects cheap.
+- **Scope:** about 50 components x 2 themes. Ship milestones incrementally; do not skip the review gates.
 - **Base UI gaps:** not every shadcn component has a Base UI primitive. Decide per component in the milestone that includes it.
 - **Upstream drift:** Base UI is shadcn's default base now, so its components change under us. Pin the CLI version and re-diff every component on upgrade.
 - **Registry addresses:** cross-component dependencies use the hosted URL, so a
@@ -207,6 +209,6 @@ table, badge, avatar, alert, skeleton, toast/sonner, calendar, date-picker, char
 
 ## Out of scope (for now)
 
-- Additional materials beyond metal, leather, glass (add after Milestone 7)
+- Additional materials beyond leather (add after Milestone 7 if ever)
 - Raster texture packs
 - Non-React frameworks

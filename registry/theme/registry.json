@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Skeuomorph theme",
-      "description": "Metal, leather and glass material tokens with light and dark values.",
+      "description": "Leather surface tokens with light and dark values, plus a stitched seam.",
       "files": [
         {
           "path": "skeuomorph.css",

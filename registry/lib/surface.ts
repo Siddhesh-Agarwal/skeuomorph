@@ -1,18 +1,19 @@
 /**
  * The only place a component is allowed to decide what a surface looks like.
  *
- * These strings reference role tokens (`--surface-*`) exclusively, so a
- * component never learns which material is active. Shipped to consumers as a
+ * These strings reference role tokens (`--surface-*`) exclusively. The
+ * `skeu-surface-<role>` marker is what the theme uses to place the stitched
+ * inlay, so every surface string must carry it. Shipped to consumers as a
  * registry lib item.
  */
 const raised =
-  "bg-[color:var(--surface-control-bg)] bg-[image:var(--surface-image-raised)] text-[color:var(--surface-control-fg)] shadow-[var(--surface-shadow-raised)] [backdrop-filter:var(--surface-control-filter)] [-webkit-backdrop-filter:var(--surface-control-filter)]";
+  "relative skeu-surface skeu-surface-control bg-[color:var(--surface-control-bg)] bg-[image:var(--surface-image-raised)] text-[color:var(--surface-control-fg)] shadow-[var(--surface-shadow-raised)]";
 const flat =
-  "bg-[color:var(--surface-container-bg)] bg-[image:var(--surface-image-flat)] text-[color:var(--surface-container-fg)] shadow-[var(--surface-shadow-flat)] [backdrop-filter:var(--surface-container-filter)] [-webkit-backdrop-filter:var(--surface-container-filter)]";
+  "relative skeu-surface skeu-surface-container bg-[color:var(--surface-container-bg)] bg-[image:var(--surface-image-flat)] text-[color:var(--surface-container-fg)] shadow-[var(--surface-shadow-flat)]";
 const overlay =
-  "bg-[color:var(--surface-overlay-bg)] bg-[image:var(--surface-image-overlay)] text-[color:var(--surface-overlay-fg)] shadow-[var(--surface-shadow-overlay)] [backdrop-filter:var(--surface-overlay-filter)] [-webkit-backdrop-filter:var(--surface-overlay-filter)]";
+  "relative skeu-surface skeu-surface-overlay bg-[color:var(--surface-overlay-bg)] bg-[image:var(--surface-image-overlay)] text-[color:var(--surface-overlay-fg)] shadow-[var(--surface-shadow-overlay)]";
 const inset =
-  "bg-[color:var(--surface-inset-bg)] bg-[image:var(--surface-image-inset)] text-[color:var(--surface-inset-fg)] shadow-[var(--surface-shadow-inset)] [backdrop-filter:var(--surface-inset-filter)] [-webkit-backdrop-filter:var(--surface-inset-filter)]";
+  "relative skeu-surface skeu-surface-inset bg-[color:var(--surface-inset-bg)] bg-[image:var(--surface-image-inset)] text-[color:var(--surface-inset-fg)] shadow-[var(--surface-shadow-inset)]";
 
 const controlMuted = "text-[color:var(--surface-control-fg-muted)]";
 const containerMuted = "text-[color:var(--surface-container-fg-muted)]";

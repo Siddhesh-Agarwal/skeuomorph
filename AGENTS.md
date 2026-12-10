@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Registry-first project: shadcn/ui components reskinned in metal, leather and glass
-on Base UI. The deliverable is the registry at `https://skeuomorph.siddhesh.cc`;
+Registry-first project: shadcn/ui components reskinned in leather on Base UI.
+The deliverable is the registry at `https://skeuomorph.siddhesh.cc`;
 the Next app in `app/` is docs and demo, not the product.
 
 ## Read before changing anything
@@ -21,7 +21,7 @@ the Next app in `app/` is docs and demo, not the product.
   One file: `node --test scripts/registry-lint.test.mjs`.
 - `pnpm format` — Biome, and it must keep `--write --unsafe`. Class sorting is an
   unsafe fix only; `pnpm lint` is read-only and will report unsorted classes.
-- `pnpm contrast` — WCAG gate over every material × theme × surface × state.
+- `pnpm contrast` — WCAG gate over every leather surface × theme × state.
   Grain is modelled at its mean alpha, not the extreme pixel; do not "tighten"
   it to the extreme or all visible texture fails.
 
@@ -67,9 +67,14 @@ Traps:
   names, `data-slot`s and markup identical to upstream; stash the pristine file in
   `registry/upstream/` before editing it.
 - Components reference role tokens (`--surface-<role>-bg`, `-fg`, `-fg-muted`,
-  `-edge`, `-highlight`, `-shadow`, `-noise`, `-filter`) and never material
-  tokens (`--mat-*`). Role mapping lives in the theme CSS; adding a material
-  must not touch a component.
+  `-edge`, `-highlight`, `-shadow`, `-noise`) and never leather tokens
+  (`--mat-leather-*`). The role layer is the component contract.
+- Every surface string carries `relative skeu-surface skeu-surface-<role>`. The
+  theme draws the stitched seam on `::before`; audit a component's upstream file
+  for `before:` before restyling it.
+- The stitch is a dashed border, not a gradient. Firefox drops `oklch`
+  colors inside tiny gradient stops, which made the first strip version
+  invisible; do not rebuild it from gradients.
 - The theme ships as `registry/theme/skeuomorph.css` (a `registry:theme` file
   item), not `cssVars`: registry `css` is a flat selector map and cannot carry
   `@media` blocks, which the reduced-motion and high-contrast rules need.
