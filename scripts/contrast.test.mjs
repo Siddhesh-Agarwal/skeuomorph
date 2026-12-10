@@ -74,6 +74,12 @@ test("a close pair fails AA", () => {
 
 test("the committed theme passes the gate", () => {
   const { checked, failures } = evaluate();
-  assert.ok(checked >= 46);
+  assert.ok(checked >= 50);
   assert.deepEqual(failures, []);
+});
+
+test("danger and checked patches are part of the gate", () => {
+  const { checked } = evaluate();
+  // 46 role pairs + 4 danger pairs + 4 checked pairs (two themes each).
+  assert.ok(checked >= 54);
 });

@@ -268,7 +268,11 @@ export function evaluate(tokens = readTokens()) {
       pressed: parseColor(required(vars, "--surface-state-pressed")),
       invalid: parseColor(required(vars, "--surface-state-invalid")),
       invalidEdge: parseColor(required(vars, "--surface-state-invalid-edge")),
+      checked: parseColor(required(vars, "--surface-state-checked")),
     };
+    const danger = parseColor(required(vars, "--surface-danger-fg"));
+    const checkedFg = parseColor(required(vars, "--surface-checked-fg"));
+    const checkedStitch = parseColor(required(vars, "--surface-checked-stitch"));
 
     const mats = Object.fromEntries(
       MATERIALS.map((material) => [material, materialTokens(vars, material)]),
@@ -316,6 +320,15 @@ export function evaluate(tokens = readTokens()) {
           check(`${label} edge`, roleState.edge, roleState.background, NON_TEXT);
         }
       }
+
+      const rest = role.control.background;
+      const invalid = composite(state.invalid, rest);
+      check(`${material}/${theme}/danger/rest`, danger, rest, TEXT);
+      check(`${material}/${theme}/danger/invalid`, danger, invalid, TEXT);
+
+      const checked = composite(state.checked, rest);
+      check(`${material}/${theme}/checked/fg`, checkedFg, checked, TEXT);
+      check(`${material}/${theme}/checked/stitch`, checkedStitch, checked, NON_TEXT);
 
       const focus = composite(role.control.focus, pageRgb);
       check(`${material}/${theme}/focus/page`, focus, pageRgb, NON_TEXT);

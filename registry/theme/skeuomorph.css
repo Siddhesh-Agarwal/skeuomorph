@@ -20,6 +20,14 @@
   --surface-state-invalid-edge: oklch(0.44 0.19 27.325);
   --surface-state-disabled-opacity: 0.5;
 
+  /* danger ink: destructive buttons and invalid text */
+  --surface-danger-fg: oklch(0.42 0.19 27.325);
+
+  /* checked: a dark leather patch stamped onto the surface */
+  --surface-state-checked: oklch(0.32 0.03 55 / 92%);
+  --surface-checked-fg: oklch(0.96 0.015 75);
+  --surface-checked-stitch: oklch(0.9 0.02 70);
+
   /* motion: components read these instead of hardcoding durations */
   --surface-transition-duration: 140ms;
   --surface-transition-easing: cubic-bezier(0.2, 0, 0, 1);
@@ -120,6 +128,17 @@
   --surface-shadow-raised-invalid:
     inset 0 1px 0 var(--surface-control-highlight), 0 1px 2px var(--surface-control-shadow),
     0 0 0 1px var(--surface-state-invalid-edge);
+
+  --surface-image-checked:
+    var(--surface-control-noise),
+    linear-gradient(var(--surface-state-checked), var(--surface-state-checked)),
+    linear-gradient(
+      calc(var(--light-angle) + 180deg),
+      var(--surface-control-shadow),
+      transparent 70%
+    );
+  --surface-shadow-checked:
+    inset 0 2px 4px var(--surface-control-shadow), 0 0 0 1px var(--surface-control-edge);
 }
 
 .dark {
@@ -128,6 +147,12 @@
   --surface-state-pressed: oklch(0 0 0 / 10%);
   --surface-state-invalid: oklch(0.704 0.191 22.216 / 8%);
   --surface-state-invalid-edge: oklch(0.82 0.13 22.216);
+
+  --surface-danger-fg: oklch(0.85 0.12 22.216);
+
+  --surface-state-checked: oklch(0.16 0.02 50 / 90%);
+  --surface-checked-fg: oklch(0.97 0.01 75);
+  --surface-checked-stitch: oklch(0.88 0.02 70);
 
   /* leather, dark: oxblood-brown */
   --mat-leather-bg: oklch(0.35 0.035 55);
@@ -151,16 +176,21 @@
   content: "";
   position: absolute;
   inset: var(--skeu-stitch-offset, 3px);
-  border: var(--skeu-stitch-width, 1px) dashed var(--mat-leather-stitch);
+  border: var(--skeu-stitch-width, 1px) dashed var(--skeu-stitch-color, var(--mat-leather-stitch));
   border-radius: inherit;
   filter: drop-shadow(0 1px 0 rgb(0 0 0 / 18%));
   pointer-events: none;
 }
 
 .skeu-surface-control,
-.skeu-surface-inset {
+.skeu-surface-inset,
+.skeu-surface-checked {
   --skeu-stitch-offset: 2px;
   --skeu-stitch-width: 1px;
+}
+
+.skeu-surface-checked {
+  --skeu-stitch-color: var(--surface-checked-stitch);
 }
 
 .skeu-surface-container,
