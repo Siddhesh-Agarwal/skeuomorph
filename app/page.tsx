@@ -66,10 +66,10 @@ function Label({ children }: { children: ReactNode }) {
 export default function Home() {
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-16 px-6 py-16">
-      <header className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
+      <header className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <div className="flex max-w-2xl flex-col gap-2">
           <h1 className="text-4xl font-semibold tracking-tight">Skeuomorph</h1>
-          <p className="max-w-2xl text-lg">
+          <p className="text-lg">
             A leather-only token system. Every surface below is painted from role tokens, so
             switching the theme changes nothing about the markup.
           </p>

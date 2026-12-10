@@ -24,7 +24,12 @@ export function ThemeToggle() {
   };
 
   return (
-    <fieldset className={cn(surface.container, "flex flex-wrap items-center gap-1 px-3 py-2")}>
+    <fieldset
+      className={cn(
+        surface.container,
+        "flex w-fit shrink-0 flex-wrap items-center gap-1 px-3 py-2",
+      )}
+    >
       <legend className="sr-only">Theme</legend>
       <span aria-hidden="true" className="mr-1 text-xs tracking-wider uppercase opacity-70">
         Theme
