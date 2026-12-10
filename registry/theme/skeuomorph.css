@@ -2,7 +2,7 @@
  * Skeuomorph leather theme.
  *
  * Leather values -> role tokens -> recipes. Components reference only
- * --surface-* tokens. The stitched inlay is drawn on `.skeu-surface::before`;
+ * role tokens. The stitched inlay is drawn on `.skeu-surface::before`;
  * every surface string carries the matching `skeu-surface-<role>` marker.
  */
 
@@ -206,6 +206,33 @@
 }
 
 /*
+ * Focus is a solid rim outside the leather, never a shadow: the surface
+ * recipes own box-shadow, so a ring utility cannot compose with them. These
+ * rules are unlayered, so a component's `outline-none` cannot cancel them.
+ */
+.skeu-surface:focus-visible,
+[data-slot="checkbox"]:focus-visible,
+[data-slot="radio-group-item"]:focus-visible,
+[data-slot="switch"]:focus-visible,
+[data-slot="slider-thumb"]:focus-visible {
+  outline: 2px solid var(--surface-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Composite fields focus on a nested control; the group draws the rim. */
+.skeu-surface:has(> [data-slot="input-group-control"]:focus-visible),
+.skeu-surface:has(> [data-slot="combobox-chip-input"]:focus-within) {
+  outline: 2px solid var(--surface-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The OTP slot lives inside a well; its rim is drawn inward. */
+[data-slot="input-otp-slot"][data-active="true"] {
+  outline: 2px solid var(--surface-focus-ring);
+  outline-offset: -2px;
+}
+
+/*
  * Input and textarea are replaced elements: they render no pseudo-element, so
  * the seam is drawn with an inset outline instead. It follows the radius.
  */
@@ -213,6 +240,18 @@ input.skeu-surface-inset,
 textarea.skeu-surface-inset {
   outline: var(--skeu-stitch-width, 1px) dashed var(--skeu-stitch-color, var(--mat-leather-stitch));
   outline-offset: calc(-1 * (var(--skeu-stitch-offset, 2px) + 1px));
+}
+
+/*
+ * Focus thickens the stitch instead of adding a ring: the outline slot is
+ * already taken, and a box-shadow ring does not compose with the surface
+ * recipes. On focus the seam becomes a solid, heavier line.
+ */
+input.skeu-surface-inset:focus-visible,
+textarea.skeu-surface-inset:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-color: var(--surface-focus-ring);
 }
 
 .skeu-surface-control,
@@ -239,12 +278,35 @@ textarea.skeu-surface-inset {
   --skeu-stitch-width: 2px;
 }
 
-/* Forced colors removes box-shadow rings; the seam outline becomes the focus. */
-@media (forced-colors: active) {
-  input.skeu-surface-inset:focus-visible,
-  textarea.skeu-surface-inset:focus-visible {
-    outline-style: solid;
-    outline-width: 2px;
+/*
+ * A nested control inside a composite field: the group owns the leather, so the
+ * inner control paints nothing. Unlayered, so it beats the Tailwind utilities
+ * that would otherwise draw a second well; the doubled selectors beat the
+ * replaced-element outline rule above.
+ */
+.skeu-surface-bare,
+input.skeu-surface-bare,
+textarea.skeu-surface-bare,
+input.skeu-surface-bare:focus-visible,
+textarea.skeu-surface-bare:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: none;
+}
+
+/* OTP caret: a caret blinks; it should not animate when motion is reduced. */
+.skeu-caret {
+  animation: skeu-caret 1s steps(1, end) infinite;
+}
+
+@keyframes skeu-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 
@@ -255,6 +317,10 @@ textarea.skeu-surface-inset {
 @media (prefers-reduced-motion: reduce) {
   :root {
     --surface-transition-duration: 0ms;
+  }
+
+  .skeu-caret {
+    animation: none;
   }
 }
 

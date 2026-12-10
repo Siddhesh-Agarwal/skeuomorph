@@ -142,3 +142,35 @@ test("a changed object key is a parity break", () => {
   const shipped = withDefaults.replace('"--gap"', '"--spx"');
   assert.equal(checkParity(withDefaults, shipped).ok, false);
 });
+
+const multiIcon = restyled.replace(
+  'import { CheckIcon } from "lucide-react"',
+  'import { CheckIcon, XIcon } from "lucide-react"',
+);
+
+test("one component may import several icons where upstream had a placeholder", () => {
+  assert.deepEqual(checkParity(upstream, multiIcon).problems, []);
+});
+
+const cnAttribute = `
+function Example({ containerClassName, ...props }) {
+  return <Root containerClassName={cn("one", containerClassName)} {...props} />
+}
+export { Example }
+`;
+
+test("a class string passed through cn may change", () => {
+  const shipped = cnAttribute.replace('cn("one"', 'cn("two"');
+  assert.deepEqual(checkParity(cnAttribute, shipped).problems, []);
+});
+
+test("a non-class argument inside cn still has to match", () => {
+  const withOptions = `
+function Example() {
+  return <Root containerClassName={cn("one", { "data-x": true })} />
+}
+export { Example }
+`;
+  const shipped = withOptions.replace('"data-x"', '"data-y"');
+  assert.equal(checkParity(withOptions, shipped).ok, false);
+});

@@ -1,7 +1,7 @@
 /**
  * The only place a component is allowed to decide what a surface looks like.
  *
- * These strings reference role tokens (`--surface-*`) exclusively. The
+ * These strings reference role tokens (`--surface-<role>-<property>`) exclusively. The
  * `skeu-surface-<role>` marker is what the theme uses to place the stitched
  * inlay, so every surface string must carry it. Shipped to consumers as a
  * registry lib item.

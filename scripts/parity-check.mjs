@@ -155,6 +155,26 @@ function collapseClassStrings(tokens) {
       }
     }
 
+    // Every argument to `cn` is a class string; the object and identifier
+    // arguments around it still compare verbatim.
+    if (token.type === "word" && token.value === "cn" && tokens[index + 1]?.value === "(") {
+      out.push("cn", "(");
+      const end = matching(index + 1);
+      for (let cursor = index + 2; cursor < end; cursor++) {
+        const inner = tokens[cursor];
+        if (inner.value === ";" || inner.value === ",") continue;
+        // A string followed by a colon is an object key, not a class.
+        if (inner.type === "string" && tokens[cursor + 1]?.value === ":") {
+          out.push(`key:${inner.value}`);
+          continue;
+        }
+        out.push(inner.type === "string" ? CLASS : inner.value);
+      }
+      out.push(")");
+      index = end + 1;
+      continue;
+    }
+
     if (token.type === "word" && token.value === "cva" && tokens[index + 1]?.value === "(") {
       out.push("cva", "(");
       const end = matching(index + 1);
@@ -178,8 +198,9 @@ function collapseClassStrings(tokens) {
         }
 
         if (inner.value === ";" || inner.value === ",") continue;
-        if (inner.type === "string" && keepAt < 0) out.push(CLASS);
-        else out.push(inner.value);
+        if (inner.type === "string" && keepAt < 0) {
+          out.push(tokens[cursor + 1]?.value === ":" ? `key:${inner.value}` : CLASS);
+        } else out.push(inner.value);
       }
 
       out.push(")");
@@ -194,6 +215,24 @@ function collapseClassStrings(tokens) {
   return out;
 }
 
+// Biome sorts `export { ... }` specifiers; the set is the contract, not the order.
+function sortExportSpecifiers(tokens) {
+  const out = [];
+  let index = 0;
+  while (index < tokens.length) {
+    if (tokens[index] === "export" && tokens[index + 1] === "{") {
+      let end = index + 2;
+      while (end < tokens.length && tokens[end] !== "}") end++;
+      out.push("export", "{", ...tokens.slice(index + 2, end).sort(), "}");
+      index = end + 1;
+      continue;
+    }
+    out.push(tokens[index]);
+    index += 1;
+  }
+  return out;
+}
+
 export function normalize(source) {
   const preprocessed = preprocess(source);
   const imports = [];
@@ -201,10 +240,14 @@ export function normalize(source) {
     imports.push(importTokens(statement));
     return "";
   });
-  const tokens = collapseClassStrings(tokenize(body));
+  const tokens = sortExportSpecifiers(collapseClassStrings(tokenize(body)));
 
-  imports.sort();
-  return { imports, body: tokens };
+  // Icon imports are library plumbing: one component may import three lucide
+  // icons where upstream had one placeholder. The icon elements themselves
+  // still compare as `Icon`.
+  const compared = imports.filter((statement) => !statement.includes("module:icon"));
+  compared.sort();
+  return { imports: compared, body: tokens };
 }
 
 export function defaultVariants(source) {

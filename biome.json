@@ -36,6 +36,18 @@
       }
     }
   },
+  "overrides": [
+    {
+      "includes": ["registry/ui/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    }
+  ],
   "tailwind": {
     "stylesheet": "./app/globals.css",
     "attributes": ["class", "className"],

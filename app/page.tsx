@@ -10,6 +10,7 @@ import { Switch } from "@/registry/ui/switch";
 import { Textarea } from "@/registry/ui/textarea";
 import { Toggle } from "@/registry/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/ui/toggle-group";
+import { FormDemo, PopupDemo } from "./form-demo";
 import { ThemeToggle } from "./theme-toggle";
 
 const roles = [
@@ -49,7 +50,10 @@ const states: { name: string; className?: string; style?: CSSProperties }[] = [
       boxShadow: "var(--surface-shadow-raised-pressed)",
     },
   },
-  { name: "Focus", className: "ring-2 ring-[color:var(--surface-focus-ring)]" },
+  {
+    name: "Focus",
+    className: "outline-2 outline-offset-2 outline-[color:var(--surface-focus-ring)]",
+  },
   { name: "Disabled", style: { opacity: "var(--surface-state-disabled-opacity)" } },
   {
     name: "Invalid",
@@ -243,6 +247,28 @@ export default function Home() {
               Unavailable
             </FieldLabel>
           </RadioGroup>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-sm font-medium tracking-wider uppercase">Selection and form</h2>
+          <p className="text-sm opacity-70">
+            Slider and progress ride in an inset groove, filled with stamped leather. The invalid
+            field carries a rim; its copy stays ink.
+          </p>
+        </div>
+        <div className={cn(surface.container, "rounded-xl p-6")}>
+          <FormDemo />
+        </div>
+        <div className={cn(surface.container, "rounded-xl p-6")}>
+          <div className="flex flex-col gap-3">
+            <p className="max-w-xl text-sm opacity-70">
+              Select and combobox popups paint the overlay role: deeper leather, a 32px shadow and a
+              4px seam.
+            </p>
+            <PopupDemo />
+          </div>
         </div>
       </section>
 

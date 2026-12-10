@@ -30,6 +30,9 @@ built on Base UI, distributed as a shadcn registry.
   sources have to live under the registry root; the docs app imports the same
   files the registry ships.
 - Visual direction: realistic leather
+- Form controls inherit the same rules: selection popups are the overlay role with
+  a 4px seam, slider and progress are an inset groove filled with the checked
+  patch, and error copy is normal ink with the invalid rim carrying the signal.
 - Semantic colour: destructive is a material patch, not red ink — deep oxblood
   leather, cream text and cream thread, red-tinted rim. Invalid inputs carry a
   tinted well and rim; text stays normal ink. No success or warning tokens
@@ -84,6 +87,8 @@ Global rules:
 
 - One light source: a single `--light-angle` variable drives all highlights and shadows.
 - Every surface gets a stitched seam: 1px inside controls, 2px inside panels.
+- Focus is a solid outline outside the rim, drawn by the theme. A Tailwind ring
+  cannot compose with the surface recipes, which own `box-shadow`.
 - No `backdrop-filter`; overlays use the deeper leather and a 32px shadow.
 - Large surfaces (card, table, sidebar) use the flat variant.
 - Light and dark mode.
@@ -150,9 +155,9 @@ button, input, textarea, label, checkbox, radio-group, switch, toggle, toggle-gr
 
 select, combobox, slider, progress, field/form, input-otp, number input (if in shadcn set)
 
-- [ ] Popup surfaces use `--surface-overlay`
-- [ ] Slider thumb/track and progress fill look physical (inset track, raised thumb)
-- [ ] Form validation states styled
+- [x] Popup surfaces use `--surface-overlay`
+- [x] Slider thumb/track and progress fill look physical (inset track, raised thumb)
+- [x] Form validation states styled
 
 **Exit:** a demo form using all of the above works with keyboard and screen reader.
 

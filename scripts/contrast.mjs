@@ -344,6 +344,22 @@ export function evaluate(tokens = readTokens()) {
       check(`${material}/${theme}/checked/fg`, checkedFg.rgb, checked, TEXT);
       check(`${material}/${theme}/checked/stitch`, checkedStitch.rgb, checked, NON_TEXT);
 
+      // Slider and progress: a raised fill rides inside the inset groove, so
+      // the rim is what separates the two, not the fill colour.
+      check(
+        `${material}/${theme}/fill/groove-rim`,
+        role.control.edge,
+        role.inset.background,
+        NON_TEXT,
+      );
+
+      // Popup rows highlight with the hover tint over the overlay surface.
+      const highlighted = composite(state.hover, role.overlay.background);
+      check(`${material}/${theme}/popup/highlight-fg`, role.overlay.fg, highlighted, TEXT);
+
+      // Error copy is normal ink on the page, not coloured type.
+      check(`${material}/${theme}/error/page-fg`, role.container.fg, pageRgb, TEXT);
+
       const focus = composite(role.control.focus, pageRgb);
       check(`${material}/${theme}/focus/page`, focus, pageRgb, NON_TEXT);
       check(`${material}/${theme}/focus/control`, focus, role.control.background, NON_TEXT);

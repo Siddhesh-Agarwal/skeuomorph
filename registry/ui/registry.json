@@ -111,6 +111,115 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "lucide-react", "cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/button.json",
+        "https://skeuomorph.siddhesh.cc/r/input.json",
+        "https://skeuomorph.siddhesh.cc/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "lucide-react", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/button.json",
+        "https://skeuomorph.siddhesh.cc/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "dependencies": ["cn", "input-otp", "lucide-react"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "dependencies": ["class-variance-authority", "cn"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/label.json",
+        "https://skeuomorph.siddhesh.cc/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 @import "../registry/theme/skeuomorph.css";
 
+/* Docs are prose, not rendered markup; scanning them invents phantom utilities. */
+@source not "../docs";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
