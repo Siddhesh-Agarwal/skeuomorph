@@ -125,3 +125,20 @@ test("a missing pristine upstream copy is reported by the CLI, not silently igno
   const result = missingUpstream(["button"], ["input"]);
   assert.deepEqual(result, ["button"]);
 });
+
+const withDefaults = `
+function Example({ className, variant = "default", size = "default", ...props }) {
+  return <Root data-slot="example" style={{ "--gap": 2 }} {...props} />
+}
+export { Example }
+`;
+
+test("a changed default prop value is a parity break", () => {
+  const shipped = withDefaults.replace('variant = "default"', 'variant = "outline"');
+  assert.equal(checkParity(withDefaults, shipped).ok, false);
+});
+
+test("a changed object key is a parity break", () => {
+  const shipped = withDefaults.replace('"--gap"', '"--spx"');
+  assert.equal(checkParity(withDefaults, shipped).ok, false);
+});

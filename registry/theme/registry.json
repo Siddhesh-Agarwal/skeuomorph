@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Skeuomorph theme",
-      "description": "Leather surface tokens with light and dark values, plus a stitched seam.",
+      "description": "Leather surface tokens with light and dark values, plus a stitched seam. Add `@import \"../styles/skeuomorph.css\";` to your global stylesheet.",
       "files": [
         {
           "path": "skeuomorph.css",

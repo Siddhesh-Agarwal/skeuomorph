@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[background-image,box-shadow,transform,filter] duration-[var(--surface-transition-duration)] ease-[var(--surface-transition-easing)] outline-none select-none focus-visible:ring-2 focus-visible:ring-[color:var(--surface-focus-ring)] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:bg-[image:var(--surface-image-raised-invalid)] aria-invalid:text-[color:var(--surface-danger-fg)] aria-invalid:shadow-[var(--surface-shadow-raised-invalid)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[background-image,box-shadow,transform,filter] duration-[var(--surface-transition-duration)] ease-[var(--surface-transition-easing)] outline-none select-none focus-visible:ring-2 focus-visible:ring-[color:var(--surface-focus-ring)] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:shadow-[var(--surface-shadow-raised-invalid)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -16,7 +16,7 @@ const buttonVariants = cva(
         ghost:
           "text-[color:var(--surface-control-fg)] hover:bg-[color:var(--surface-state-hover)] hover:text-[color:var(--surface-control-fg)] active:translate-y-0",
         destructive:
-          "skeu-surface skeu-surface-control relative bg-[color:var(--surface-control-bg)] bg-[image:var(--surface-image-raised-invalid)] text-[color:var(--surface-danger-fg)] shadow-[var(--surface-shadow-raised-invalid)] hover:brightness-105 active:shadow-[var(--surface-shadow-raised-pressed)] active:brightness-100",
+          "skeu-surface skeu-surface-destructive relative bg-[image:var(--surface-image-destructive)] text-[color:var(--surface-checked-fg)] shadow-[var(--surface-shadow-destructive)] hover:brightness-110 active:shadow-[var(--surface-shadow-raised-pressed)] active:brightness-100",
         link: "text-[color:var(--surface-control-fg)] underline-offset-4 hover:underline active:translate-y-0",
       },
       size: {

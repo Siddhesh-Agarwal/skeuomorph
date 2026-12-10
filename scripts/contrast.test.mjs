@@ -72,6 +72,11 @@ test("a close pair fails AA", () => {
   assert.ok(contrast(foreground.rgb, background.rgb) < 4.5);
 });
 
+test("a non-finite ratio is a failure, not a pass", async () => {
+  const { checkPair } = await import("./contrast.mjs");
+  assert.throws(() => checkPair({ rgb: undefined }, [0.5, 0.5, 0.5], 4.5), /non-finite/);
+});
+
 test("the committed theme passes the gate", () => {
   const { checked, failures } = evaluate();
   assert.ok(checked >= 50);

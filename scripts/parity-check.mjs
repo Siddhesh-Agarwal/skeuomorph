@@ -115,6 +115,85 @@ function importTokens(statement) {
     .join(" ");
 }
 
+function collapseClassStrings(tokens) {
+  const out = [];
+  let index = 0;
+
+  const matching = (openIndex) => {
+    const open = tokens[openIndex].value;
+    const close = open === "{" ? "}" : ")";
+    let depth = 0;
+    for (let cursor = openIndex; cursor < tokens.length; cursor++) {
+      if (tokens[cursor].value === open) depth++;
+      else if (tokens[cursor].value === close) {
+        depth--;
+        if (depth === 0) return cursor;
+      }
+    }
+    return tokens.length - 1;
+  };
+
+  while (index < tokens.length) {
+    const token = tokens[index];
+    if (token.value === ";" || token.value === ",") {
+      index += 1;
+      continue;
+    }
+
+    if (token.type === "word" && token.value === "className" && tokens[index + 1]?.value === "=") {
+      out.push("className", "=");
+      const valueStart = index + 2;
+      if (tokens[valueStart]?.type === "string") {
+        out.push(CLASS);
+        index = valueStart + 1;
+        continue;
+      }
+      if (tokens[valueStart]?.value === "{") {
+        out.push(CLASS);
+        index = matching(valueStart) + 1;
+        continue;
+      }
+    }
+
+    if (token.type === "word" && token.value === "cva" && tokens[index + 1]?.value === "(") {
+      out.push("cva", "(");
+      const end = matching(index + 1);
+      let depth = 0;
+      let keepAt = -1;
+      let pendingDefaults = false;
+
+      for (let cursor = index + 2; cursor < end; cursor++) {
+        const inner = tokens[cursor];
+        if (inner.type === "word" && inner.value === "defaultVariants") pendingDefaults = true;
+
+        if (inner.value === "{") {
+          if (pendingDefaults) {
+            keepAt = depth;
+            pendingDefaults = false;
+          }
+          depth++;
+        } else if (inner.value === "}") {
+          depth--;
+          if (keepAt >= 0 && depth === keepAt) keepAt = -1;
+        }
+
+        if (inner.value === ";" || inner.value === ",") continue;
+        if (inner.type === "string" && keepAt < 0) out.push(CLASS);
+        else out.push(inner.value);
+      }
+
+      out.push(")");
+      index = end + 1;
+      continue;
+    }
+
+    out.push(token.type === "string" ? `str:${token.value}` : token.value);
+    index += 1;
+  }
+
+  return out;
+}
+
 export function normalize(source) {
   const preprocessed = preprocess(source);
   const imports = [];
@@ -122,31 +201,10 @@ export function normalize(source) {
     imports.push(importTokens(statement));
     return "";
   });
-  const tokens = tokenize(body);
-  const output = [];
-
-  for (let index = 0; index < tokens.length; index++) {
-    const token = tokens[index];
-    if (token.type !== "string") {
-      // Semicolons and trailing commas are formatter decisions, not structure.
-      if (token.value !== ";" && token.value !== ",") output.push(token.value);
-      continue;
-    }
-
-    const previous = tokens[index - 1];
-    const isModule =
-      previous?.type === "word" && (previous.value === "from" || previous.value === "import");
-    const isDataSlot = tokens[index - 2]?.value === "data-slot" && previous?.value === "=";
-    const isDirective = index === 0;
-
-    if (isModule) output.push(`module:${mapModule(token.value)}`);
-    else if (isDataSlot) output.push(`slot:${token.value}`);
-    else if (isDirective) output.push(`directive:${token.value}`);
-    else output.push(CLASS);
-  }
+  const tokens = collapseClassStrings(tokenize(body));
 
   imports.sort();
-  return { imports, body: output };
+  return { imports, body: tokens };
 }
 
 export function defaultVariants(source) {

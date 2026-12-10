@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/registry/skeuomorph/*": ["./registry/*"]
     }
   },
   "include": [

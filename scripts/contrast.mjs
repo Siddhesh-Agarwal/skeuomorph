@@ -179,6 +179,14 @@ export function contrast(foreground, background) {
   return (light + 0.05) / (dark + 0.05);
 }
 
+export function checkPair(foreground, background, _minimum) {
+  const ratio = contrast(foreground, background);
+  if (!Number.isFinite(ratio)) {
+    throw new Error("non-finite contrast ratio: check the foreground and background inputs");
+  }
+  return ratio;
+}
+
 export function composite(color, backdrop) {
   return color.rgb.map(
     (channel, index) => channel * color.alpha + backdrop[index] * (1 - color.alpha),
@@ -252,7 +260,7 @@ export function evaluate(tokens = readTokens()) {
 
   const check = (label, foreground, background, minimum) => {
     checked++;
-    const ratio = contrast(foreground, background);
+    const ratio = checkPair(foreground, background, minimum);
     if (ratio + 1e-9 < minimum) {
       failures.push({ label, ratio, minimum });
     }
@@ -270,7 +278,8 @@ export function evaluate(tokens = readTokens()) {
       invalidEdge: parseColor(required(vars, "--surface-state-invalid-edge")),
       checked: parseColor(required(vars, "--surface-state-checked")),
     };
-    const danger = parseColor(required(vars, "--surface-danger-fg"));
+    const destructive = parseColor(required(vars, "--surface-state-destructive"));
+    const destructiveEdge = parseColor(required(vars, "--surface-destructive-edge"));
     const checkedFg = parseColor(required(vars, "--surface-checked-fg"));
     const checkedStitch = parseColor(required(vars, "--surface-checked-stitch"));
 
@@ -322,18 +331,18 @@ export function evaluate(tokens = readTokens()) {
       }
 
       const rest = role.control.background;
-      const invalid = composite(state.invalid, rest);
-      check(`${material}/${theme}/danger/rest`, danger, rest, TEXT);
-      check(`${material}/${theme}/danger/invalid`, danger, invalid, TEXT);
+      const oxblood = composite(destructive, rest);
+      check(`${material}/${theme}/destructive/fg`, checkedFg.rgb, oxblood, TEXT);
+      check(`${material}/${theme}/destructive/stitch`, checkedStitch.rgb, oxblood, NON_TEXT);
+      check(`${material}/${theme}/destructive/rim`, destructiveEdge.rgb, oxblood, NON_TEXT);
 
       const well = role.inset.background;
       const wellInvalid = composite(state.invalid, well);
-      check(`${material}/${theme}/danger/inset`, danger, well, TEXT);
-      check(`${material}/${theme}/danger/inset-invalid`, danger, wellInvalid, TEXT);
+      check(`${material}/${theme}/invalid/inset-fg`, role.inset.fg, wellInvalid, TEXT);
 
       const checked = composite(state.checked, rest);
-      check(`${material}/${theme}/checked/fg`, checkedFg, checked, TEXT);
-      check(`${material}/${theme}/checked/stitch`, checkedStitch, checked, NON_TEXT);
+      check(`${material}/${theme}/checked/fg`, checkedFg.rgb, checked, TEXT);
+      check(`${material}/${theme}/checked/stitch`, checkedStitch.rgb, checked, NON_TEXT);
 
       const focus = composite(role.control.focus, pageRgb);
       check(`${material}/${theme}/focus/page`, focus, pageRgb, NON_TEXT);

@@ -30,6 +30,10 @@ built on Base UI, distributed as a shadcn registry.
   sources have to live under the registry root; the docs app imports the same
   files the registry ships.
 - Visual direction: realistic leather
+- Semantic colour: destructive is a material patch, not red ink — deep oxblood
+  leather, cream text and cream thread, red-tinted rim. Invalid inputs carry a
+  tinted well and rim; text stays normal ink. No success or warning tokens
+  until a component needs them, and then only as leather dyes (olive, ochre).
 - Material application: one leather system for every role, in light and dark.
   Consumers can remap role tokens in their own CSS; there is no runtime
   material switcher.
