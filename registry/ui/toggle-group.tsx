@@ -42,7 +42,7 @@ function ToggleGroup({
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group skeu-surface skeu-surface-control relative flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg bg-[color:var(--surface-container-bg)] bg-[image:var(--surface-image-flat)] p-2 text-[color:var(--surface-container-fg)] shadow-[var(--surface-shadow-flat)] data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group skeu-surface skeu-surface-control relative flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg bg-(--surface-container-bg) bg-(image:--surface-image-flat) p-2 text-(--surface-container-fg) shadow-(--surface-shadow-flat) data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch",
         className,
       )}
       {...props}

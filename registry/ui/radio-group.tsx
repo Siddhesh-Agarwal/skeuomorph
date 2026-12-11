@@ -19,7 +19,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border-transparent bg-[color:var(--surface-inset-bg)] bg-[image:var(--surface-image-inset)] shadow-[var(--surface-shadow-inset)] transition-[background-image,box-shadow] duration-[var(--surface-transition-duration)] outline-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:bg-[image:var(--surface-image-raised-invalid)] aria-invalid:shadow-[var(--surface-shadow-raised-invalid)] data-checked:bg-[image:var(--surface-image-checked)] data-checked:shadow-[var(--surface-shadow-checked)]",
+        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border-transparent bg-(--surface-inset-bg) bg-(image:--surface-image-inset) shadow-(--surface-shadow-inset) transition-[background-image,box-shadow] duration-(--surface-transition-duration) outline-none group-has-focus-visible/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:bg-(image:--surface-image-raised-invalid) aria-invalid:shadow-(--surface-shadow-raised-invalid) data-checked:bg-(image:--surface-image-checked) data-checked:shadow-(--surface-shadow-checked)",
         className,
       )}
       {...props}
@@ -28,7 +28,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
         data-slot="radio-group-indicator"
         className="flex size-4 items-center justify-center"
       >
-        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--surface-checked-fg)]" />
+        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--surface-checked-fg)" />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   );

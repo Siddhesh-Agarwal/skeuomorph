@@ -40,7 +40,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "skeu-surface skeu-surface-inset relative flex w-fit items-center justify-between gap-1.5 rounded-lg border border-transparent bg-[color:var(--surface-inset-bg)] bg-[image:var(--surface-image-inset)] py-2 pr-2 pl-2.5 text-sm whitespace-nowrap text-[color:var(--surface-inset-fg)] shadow-[var(--surface-shadow-inset)] transition-[background-image,box-shadow] duration-[var(--surface-transition-duration)] outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:bg-[image:var(--surface-image-raised-invalid)] aria-invalid:shadow-[var(--surface-shadow-raised-invalid)] data-placeholder:text-[color:var(--surface-inset-fg-muted)] data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "skeu-surface skeu-surface-inset relative flex w-fit items-center justify-between gap-1.5 rounded-lg border border-transparent bg-(--surface-inset-bg) bg-(image:--surface-image-inset) py-2 pr-2.5 pl-3.5 text-sm whitespace-nowrap text-(--surface-inset-fg) shadow-(--surface-shadow-inset) transition-[background-image,box-shadow] duration-(--surface-transition-duration) outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:bg-(image:--surface-image-raised-invalid) aria-invalid:shadow-(--surface-shadow-raised-invalid) data-placeholder:text-(--surface-inset-fg-muted) data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -48,7 +48,7 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <ChevronDownIcon className="pointer-events-none size-4 text-[color:var(--surface-inset-fg-muted)]" />
+          <ChevronDownIcon className="pointer-events-none size-4 text-(--surface-inset-fg-muted)" />
         }
       />
     </SelectPrimitive.Trigger>
@@ -83,7 +83,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "skeu-surface skeu-surface-overlay relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-[color:var(--surface-overlay-bg)] bg-[image:var(--surface-image-overlay)] p-1 text-[color:var(--surface-overlay-fg)] shadow-[var(--surface-shadow-overlay)] duration-100 [--skeu-stitch-offset:4px] data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "skeu-surface skeu-surface-overlay relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-(--surface-overlay-bg) bg-(image:--surface-image-overlay) p-1 text-(--surface-overlay-fg) shadow-(--surface-shadow-overlay) duration-100 [--skeu-stitch-offset:4px] data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             className,
           )}
           {...props}
@@ -101,7 +101,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn("px-1.5 py-1 text-xs text-[color:var(--surface-overlay-fg-muted)]", className)}
+      className={cn("px-1.5 py-1 text-xs text-(--surface-overlay-fg-muted)", className)}
       {...props}
     />
   );
@@ -112,7 +112,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-[color:var(--surface-state-hover)] not-data-[variant=destructive]:focus:**:text-[color:var(--surface-overlay-fg)] data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-(--surface-state-hover) not-data-[variant=destructive]:focus:**:text-(--surface-overlay-fg) data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className,
       )}
       {...props}
@@ -136,7 +136,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
     <SelectPrimitive.Separator
       data-slot="select-separator"
       className={cn(
-        "pointer-events-none -mx-1 my-1 h-px bg-[color:var(--surface-overlay-edge)]",
+        "pointer-events-none -mx-1 my-1 h-px bg-(--surface-overlay-edge)",
         className,
       )}
       {...props}
@@ -152,7 +152,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-[color:var(--surface-overlay-bg)] py-1 [&_svg:not([class*='size-'])]:size-4",
+        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-(--surface-overlay-bg) py-1 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -170,7 +170,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-[color:var(--surface-overlay-bg)] py-1 [&_svg:not([class*='size-'])]:size-4",
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-(--surface-overlay-bg) py-1 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

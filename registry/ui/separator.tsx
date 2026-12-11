@@ -9,7 +9,7 @@ function Separator({ className, orientation = "horizontal", ...props }: Separato
       data-slot="separator"
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-[color:var(--surface-container-edge)] shadow-[0_1px_0_var(--surface-container-highlight)] data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch data-vertical:shadow-[1px_0_0_var(--surface-container-highlight)]",
+        "shrink-0 bg-(--surface-container-edge) shadow-[0_1px_0_var(--surface-container-highlight)] data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch data-vertical:shadow-[1px_0_0_var(--surface-container-highlight)]",
         className,
       )}
       {...props}

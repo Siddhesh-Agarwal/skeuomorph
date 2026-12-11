@@ -23,7 +23,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-2 w-full items-center overflow-x-hidden rounded-full bg-[color:var(--surface-inset-bg)] bg-[image:var(--surface-image-inset)] shadow-[var(--surface-shadow-inset)]",
+        "relative flex h-2 w-full items-center overflow-x-hidden rounded-full bg-(--surface-inset-bg) bg-(image:--surface-image-inset) shadow-(--surface-shadow-inset)",
         className,
       )}
       data-slot="progress-track"
@@ -37,7 +37,7 @@ function ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
       className={cn(
-        "h-full bg-[image:var(--surface-image-checked)] shadow-[var(--surface-shadow-checked)] transition-all",
+        "h-full bg-(image:--surface-image-checked) shadow-(--surface-shadow-checked) transition-all",
         className,
       )}
       {...props}
@@ -48,7 +48,7 @@ function ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.
 function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
-      className={cn("text-sm font-medium text-[color:var(--surface-container-fg)]", className)}
+      className={cn("text-sm font-medium text-(--surface-container-fg)", className)}
       data-slot="progress-label"
       {...props}
     />
@@ -59,7 +59,7 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
-        "ml-auto text-sm text-[color:var(--surface-container-fg-muted)] tabular-nums",
+        "ml-auto text-sm text-(--surface-container-fg-muted) tabular-nums",
         className,
       )}
       data-slot="progress-value"

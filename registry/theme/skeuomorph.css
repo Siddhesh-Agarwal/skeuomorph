@@ -255,9 +255,14 @@ textarea.skeu-surface-inset:focus-visible {
 }
 
 .skeu-surface-control,
-.skeu-surface-inset,
 .skeu-surface-checked {
   --skeu-stitch-offset: 2px;
+  --skeu-stitch-width: 1px;
+}
+
+/* Wells are wider and flatter than buttons, so the seam sits deeper. */
+.skeu-surface-inset {
+  --skeu-stitch-offset: 3px;
   --skeu-stitch-width: 1px;
 }
 
