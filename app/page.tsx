@@ -144,8 +144,8 @@ export default function Home() {
         <div className="flex flex-col gap-1">
           <h2 className="text-sm font-medium tracking-wider uppercase">Scale</h2>
           <p className="text-sm opacity-70">
-            The stitch sits 2px inside controls and 8px inside panels, so it clears the text at
-            every size.
+            The stitch sits 2px inside controls, 3px inside wells and 8px inside panels, so it
+            clears the text at every size.
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-3">

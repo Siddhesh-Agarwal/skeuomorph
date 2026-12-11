@@ -86,7 +86,10 @@ Roles are declared once in `:root` and overridden in `.dark`.
 Global rules:
 
 - One light source: a single `--light-angle` variable drives all highlights and shadows.
-- Every surface gets a stitched seam: 1px inside controls, 2px inside panels.
+- Every surface gets a stitched seam: 1px inside controls, 3px inside wells
+  (inputs, selects, textareas), 2px inside panels.
+- Controls are 36px tall (`h-9`), buttons and toggles included, so a field and a
+  button in one row line up. Every control is 4px taller than upstream shadcn.
 - Focus is a solid outline outside the rim, drawn by the theme. A Tailwind ring
   cannot compose with the surface recipes, which own `box-shadow`.
 - No `backdrop-filter`; overlays use the deeper leather and a 32px shadow.

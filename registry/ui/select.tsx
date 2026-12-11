@@ -40,7 +40,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "skeu-surface skeu-surface-inset relative flex w-fit items-center justify-between gap-1.5 rounded-lg border border-transparent bg-(--surface-inset-bg) bg-(image:--surface-image-inset) py-2 pr-2.5 pl-3.5 text-sm whitespace-nowrap text-(--surface-inset-fg) shadow-(--surface-shadow-inset) transition-[background-image,box-shadow] duration-(--surface-transition-duration) outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:bg-(image:--surface-image-raised-invalid) aria-invalid:shadow-(--surface-shadow-raised-invalid) data-placeholder:text-(--surface-inset-fg-muted) data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "skeu-surface skeu-surface-inset relative flex w-fit items-center justify-between gap-1.5 rounded-lg border border-transparent bg-(--surface-inset-bg) bg-(image:--surface-image-inset) py-2 pr-2.5 pl-3.5 text-sm whitespace-nowrap text-(--surface-inset-fg) shadow-(--surface-shadow-inset) transition-[background-image,box-shadow] duration-(--surface-transition-duration) outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:bg-(image:--surface-image-raised-invalid) aria-invalid:shadow-(--surface-shadow-raised-invalid) data-placeholder:text-(--surface-inset-fg-muted) data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -83,7 +83,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "skeu-surface skeu-surface-overlay relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-(--surface-overlay-bg) bg-(image:--surface-image-overlay) p-1 text-(--surface-overlay-fg) shadow-(--surface-shadow-overlay) duration-100 [--skeu-stitch-offset:4px] data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "skeu-surface skeu-surface-overlay relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-(--surface-overlay-bg) bg-(image:--surface-image-overlay) p-2 text-(--surface-overlay-fg) shadow-(--surface-shadow-overlay) duration-100 [--skeu-stitch-offset:4px] data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             className,
           )}
           {...props}
@@ -135,10 +135,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn(
-        "pointer-events-none -mx-1 my-1 h-px bg-(--surface-overlay-edge)",
-        className,
-      )}
+      className={cn("pointer-events-none -mx-1 my-1 h-px bg-(--surface-overlay-edge)", className)}
       {...props}
     />
   );

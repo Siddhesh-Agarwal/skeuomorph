@@ -15,7 +15,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group skeu-surface skeu-surface-inset relative flex h-8 w-full min-w-0 items-center rounded-lg bg-(--surface-inset-bg) bg-(image:--surface-image-inset) text-(--surface-inset-fg) shadow-(--surface-shadow-inset) transition-[background-image,box-shadow] duration-(--surface-transition-duration) outline-none has-disabled:opacity-50 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[[data-slot][aria-invalid=true]]:bg-(image:--surface-image-raised-invalid) has-[[data-slot][aria-invalid=true]]:shadow-(--surface-shadow-raised-invalid) has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
+        "group/input-group skeu-surface skeu-surface-inset relative flex h-9 w-full min-w-0 items-center rounded-lg bg-(--surface-inset-bg) bg-(image:--surface-image-inset) text-(--surface-inset-fg) shadow-(--surface-shadow-inset) transition-[background-image,box-shadow] duration-(--surface-transition-duration) outline-none has-disabled:opacity-50 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[[data-slot][aria-invalid=true]]:bg-(image:--surface-image-raised-invalid) has-[[data-slot][aria-invalid=true]]:shadow-(--surface-shadow-raised-invalid) has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
         className,
       )}
       {...props}
@@ -72,7 +72,7 @@ const inputGroupButtonVariants = cva("flex items-center gap-2 text-sm shadow-non
       xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
       sm: "",
       "icon-xs": "size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0",
-      "icon-sm": "size-8 p-0 has-[>svg]:p-0",
+      "icon-sm": "size-9 p-0 has-[>svg]:p-0",
     },
   },
   defaultVariants: {
