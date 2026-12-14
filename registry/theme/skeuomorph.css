@@ -356,8 +356,8 @@ textarea.skeu-surface-bare:focus-visible {
   [data-closed],
   [data-starting-style],
   [data-ending-style] {
-    animation: none !important;
-    transition: none !important;
+    animation: none;
+    transition: none;
   }
 }
 
