@@ -41,6 +41,15 @@ const ROLE_TOKEN = {
   inset: "bgFlat",
 };
 
+// Overlays sit deeper than the other roles and carry their own darker edge, so
+// the 3:1 rim gate still passes once the leather is darkened.
+const ROLE_EDGE = {
+  control: "edge",
+  container: "edge",
+  overlay: "edgeOverlay",
+  inset: "edge",
+};
+
 // ---------------------------------------------------------------------------
 // CSS parsing
 // ---------------------------------------------------------------------------
@@ -232,7 +241,17 @@ function materialTokens(vars, material) {
   for (const [property, value] of vars) {
     if (property.startsWith(prefix)) tokens[camel(property.slice(prefix.length))] = value;
   }
-  for (const key of ["bg", "bgFlat", "bgOverlay", "fg", "fgMuted", "edge", "focus", "noise"]) {
+  for (const key of [
+    "bg",
+    "bgFlat",
+    "bgOverlay",
+    "fg",
+    "fgMuted",
+    "edge",
+    "edgeOverlay",
+    "focus",
+    "noise",
+  ]) {
     if (!tokens[key]) throw new Error(`Missing --mat-${material}-${key} in the theme CSS`);
   }
   return tokens;
@@ -300,7 +319,7 @@ export function evaluate(tokens = readTokens()) {
           background: noisy,
           fg: composite(parseColor(tokensForRole.fg), noisy),
           muted: composite(parseColor(tokensForRole.fgMuted), noisy),
-          edge: composite(parseColor(tokensForRole.edge), noisy),
+          edge: composite(parseColor(tokensForRole[ROLE_EDGE[name]]), noisy),
           focus: parseColor(tokensForRole.focus),
         };
       }
@@ -315,7 +334,7 @@ export function evaluate(tokens = readTokens()) {
             const edgeColor =
               stateName.edge === "invalid"
                 ? state.invalidEdge
-                : parseColor(mats[roleState.material].edge);
+                : parseColor(mats[roleState.material][ROLE_EDGE[surface]]);
             const label = `${material}/${theme}/${surface}/${stateName.name}`;
 
             check(`${label} fg`, roleState.fg, background, TEXT);
@@ -336,6 +355,22 @@ export function evaluate(tokens = readTokens()) {
       check(`${material}/${theme}/destructive/stitch`, checkedStitch.rgb, oxblood, NON_TEXT);
       check(`${material}/${theme}/destructive/rim`, destructiveEdge.rgb, oxblood, NON_TEXT);
 
+      // Destructive menu rows stamp the same oxblood patch onto the overlay.
+      const oxbloodOverlay = composite(destructive, role.overlay.background);
+      check(`${material}/${theme}/destructive-overlay/fg`, checkedFg.rgb, oxbloodOverlay, TEXT);
+      check(
+        `${material}/${theme}/destructive-overlay/stitch`,
+        checkedStitch.rgb,
+        oxbloodOverlay,
+        NON_TEXT,
+      );
+      check(
+        `${material}/${theme}/destructive-overlay/rim`,
+        destructiveEdge.rgb,
+        oxbloodOverlay,
+        NON_TEXT,
+      );
+
       const well = role.inset.background;
       const wellInvalid = composite(state.invalid, well);
       check(`${material}/${theme}/invalid/inset-fg`, role.inset.fg, wellInvalid, TEXT);
@@ -343,6 +378,21 @@ export function evaluate(tokens = readTokens()) {
       const checked = composite(state.checked, rest);
       check(`${material}/${theme}/checked/fg`, checkedFg.rgb, checked, TEXT);
       check(`${material}/${theme}/checked/stitch`, checkedStitch.rgb, checked, NON_TEXT);
+
+      // Tooltips are checked patches floating over the overlay or the page.
+      for (const [suffix, backdrop] of [
+        ["overlay", role.overlay.background],
+        ["page", pageRgb],
+      ]) {
+        const checkedOnBackdrop = composite(state.checked, backdrop);
+        check(`${material}/${theme}/checked-${suffix}/fg`, checkedFg.rgb, checkedOnBackdrop, TEXT);
+        check(
+          `${material}/${theme}/checked-${suffix}/stitch`,
+          checkedStitch.rgb,
+          checkedOnBackdrop,
+          NON_TEXT,
+        );
+      }
 
       // Slider and progress: a raised fill rides inside the inset groove, so
       // the rim is what separates the two, not the fill colour.

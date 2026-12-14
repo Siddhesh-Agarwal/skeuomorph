@@ -20,6 +20,9 @@
   --surface-state-invalid-edge: oklch(0.44 0.19 27.325);
   --surface-state-disabled-opacity: 0.5;
 
+  /* modal backdrops: leather-tinted dim, never a blurred sheet */
+  --surface-scrim: oklch(0.18 0.02 50 / 45%);
+
   /* checked: a dark leather patch stamped onto the surface */
   --surface-state-checked: oklch(0.32 0.03 55 / 92%);
   --surface-checked-fg: oklch(0.96 0.015 75);
@@ -36,10 +39,11 @@
   /* leather, light: tan saddle leather */
   --mat-leather-bg: oklch(0.78 0.042 68);
   --mat-leather-bg-flat: oklch(0.74 0.042 68);
-  --mat-leather-bg-overlay: oklch(0.74 0.042 68);
+  --mat-leather-bg-overlay: oklch(0.71 0.042 68);
   --mat-leather-highlight: oklch(0.95 0.02 75 / 45%);
   --mat-leather-shadow: oklch(0.35 0.04 55 / 32%);
   --mat-leather-edge: oklch(0.46 0.04 60);
+  --mat-leather-edge-overlay: oklch(0.42 0.04 60);
   --mat-leather-fg: oklch(0.22 0.03 52);
   --mat-leather-fg-muted: oklch(0.32 0.03 55);
   --mat-leather-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
@@ -66,7 +70,7 @@
   --surface-overlay-bg: var(--mat-leather-bg-overlay);
   --surface-overlay-fg: var(--mat-leather-fg);
   --surface-overlay-fg-muted: var(--mat-leather-fg-muted);
-  --surface-overlay-edge: var(--mat-leather-edge);
+  --surface-overlay-edge: var(--mat-leather-edge-overlay);
   --surface-overlay-highlight: var(--mat-leather-highlight);
   --surface-overlay-shadow: var(--mat-leather-shadow);
   --surface-overlay-noise: var(--mat-leather-noise);
@@ -105,8 +109,8 @@
   --surface-shadow-flat:
     inset 0 1px 0 var(--surface-container-highlight), 0 0 0 1px var(--surface-container-edge);
   --surface-shadow-overlay:
-    inset 0 1px 0 var(--surface-overlay-highlight), 0 12px 32px var(--surface-overlay-shadow),
-    0 0 0 1px var(--surface-overlay-edge);
+    inset 0 1px 0 var(--surface-overlay-highlight), 0 2px 6px var(--surface-overlay-shadow),
+    0 16px 32px var(--surface-overlay-shadow), 0 0 0 1px var(--surface-overlay-edge);
   --surface-shadow-inset:
     inset 0 2px 4px var(--surface-inset-shadow), 0 1px 0 var(--surface-inset-highlight),
     0 0 0 1px var(--surface-inset-edge);
@@ -169,6 +173,7 @@
   --surface-state-pressed: oklch(0 0 0 / 10%);
   --surface-state-invalid: oklch(0.704 0.191 22.216 / 8%);
   --surface-state-invalid-edge: oklch(0.82 0.13 22.216);
+  --surface-scrim: oklch(0.08 0.01 50 / 60%);
 
   --surface-state-checked: oklch(0.16 0.02 50 / 90%);
   --surface-checked-fg: oklch(0.97 0.01 75);
@@ -184,6 +189,7 @@
   --mat-leather-highlight: oklch(0.9 0.02 70 / 18%);
   --mat-leather-shadow: oklch(0.12 0.02 50 / 55%);
   --mat-leather-edge: oklch(0.73 0.035 60);
+  --mat-leather-edge-overlay: oklch(0.73 0.035 60);
   --mat-leather-fg: oklch(0.95 0.015 75);
   --mat-leather-fg-muted: oklch(0.86 0.02 70);
   --mat-leather-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
@@ -277,6 +283,23 @@ textarea.skeu-surface-inset:focus-visible {
   --skeu-stitch-color: var(--surface-checked-stitch);
 }
 
+/*
+ * Destructive menu rows are oxblood patches inside a popup. Their variant is a
+ * data attribute rather than a surface class, so the theme draws the cream
+ * seam here.
+ */
+[data-slot="dropdown-menu-item"][data-variant="destructive"]::before,
+[data-slot="context-menu-item"][data-variant="destructive"]::before,
+[data-slot="menubar-item"][data-variant="destructive"]::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px dashed var(--surface-checked-stitch);
+  border-radius: inherit;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 18%));
+  pointer-events: none;
+}
+
 .skeu-surface-container,
 .skeu-surface-overlay {
   --skeu-stitch-offset: 8px;
@@ -327,6 +350,15 @@ textarea.skeu-surface-bare:focus-visible {
   .skeu-caret {
     animation: none;
   }
+
+  /* Base UI popups animate through state attributes; stop them at the source. */
+  [data-open],
+  [data-closed],
+  [data-starting-style],
+  [data-ending-style] {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* High contrast: no grain, neutral text, stronger rims and thread. */
@@ -335,6 +367,7 @@ textarea.skeu-surface-bare:focus-visible {
     --mat-leather-fg: oklch(0.16 0 0);
     --mat-leather-fg-muted: oklch(0.28 0 0);
     --mat-leather-edge: oklch(0.35 0 0);
+    --mat-leather-edge-overlay: oklch(0.35 0 0);
     --mat-leather-stitch: oklch(0.35 0 0);
     --mat-leather-focus: oklch(0.3 0 0);
     --mat-leather-noise: none;
@@ -344,6 +377,7 @@ textarea.skeu-surface-bare:focus-visible {
     --mat-leather-fg: oklch(0.98 0 0);
     --mat-leather-fg-muted: oklch(0.9 0 0);
     --mat-leather-edge: oklch(0.8 0 0);
+    --mat-leather-edge-overlay: oklch(0.8 0 0);
     --mat-leather-stitch: oklch(0.9 0 0);
     --mat-leather-focus: oklch(0.85 0 0);
   }
