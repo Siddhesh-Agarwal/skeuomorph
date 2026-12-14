@@ -168,9 +168,9 @@ select, combobox, slider, progress, field/form, input-otp, number input (if in s
 
 dialog, alert-dialog, sheet, drawer, popover, tooltip, hover-card, dropdown-menu, context-menu, menubar
 
-- [ ] Overlays use the deeper leather overlay and stronger elevation; no backdrop blur
-- [ ] Focus trapping and escape behavior unchanged from Base UI
-- [ ] Performance check: no dropped frames opening a dialog on a mid-range device
+- [x] Overlays use the deeper leather overlay and stronger elevation; no backdrop blur
+- [x] Focus trapping and escape behavior unchanged from Base UI
+- [x] Performance check: no dropped frames opening a dialog on a mid-range device
 
 **Exit:** overlay demo page passes contrast and a11y checks in both themes.
 
