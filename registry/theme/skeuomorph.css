@@ -307,6 +307,16 @@ textarea.skeu-surface-inset:focus-visible {
 }
 
 /*
+ * Compact popups (menus, select, popover) pull the seam closer to the rim.
+ * Kept unlayered: unlayered theme rules beat Tailwind's layered utilities, so a
+ * `[--skeu-stitch-offset:4px]` utility on the element would silently lose.
+ */
+.skeu-surface-overlay.skeu-surface-compact {
+  --skeu-stitch-offset: 4px;
+  --skeu-stitch-width: 2px;
+}
+
+/*
  * A nested control inside a composite field: the group owns the leather, so the
  * inner control paints nothing. Unlayered, so it beats the Tailwind utilities
  * that would otherwise draw a second well; the doubled selectors beat the
