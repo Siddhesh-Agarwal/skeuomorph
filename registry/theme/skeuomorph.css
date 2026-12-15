@@ -229,6 +229,8 @@
 [data-slot="navigation-menu-link"]:focus-visible,
 [data-slot="sidebar-menu-button"]:focus-visible,
 [data-slot="sidebar-menu-sub-button"]:focus-visible,
+[data-slot="sidebar-group-action"]:focus-visible,
+[data-slot="sidebar-menu-action"]:focus-visible,
 [data-slot="scroll-area-viewport"]:focus-visible,
 [data-slot="resizable-handle"]:focus-visible {
   outline: 2px solid var(--surface-focus-ring);
@@ -316,8 +318,8 @@ textarea.skeu-surface-inset:focus-visible {
  * the cream seam here, like destructive menu rows.
  */
 [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"][data-active]::before,
-[data-slot="sidebar-menu-button"][data-active="true"]::before,
-[data-slot="sidebar-menu-sub-button"][data-active="true"]::before,
+[data-slot="sidebar-menu-button"][data-active]::before,
+[data-slot="sidebar-menu-sub-button"][data-active]::before,
 [data-slot="navigation-menu-trigger"][data-popup-open]::before,
 [data-slot="navigation-menu-trigger"][data-open]::before {
   content: "";
