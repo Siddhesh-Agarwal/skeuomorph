@@ -7,6 +7,7 @@ import {
   HomeIcon,
   InboxIcon,
   LifeBuoyIcon,
+  MoreHorizontalIcon,
   SettingsIcon,
   UsersIcon,
 } from "lucide-react";
@@ -65,6 +66,7 @@ import {
   SidebarInput,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -93,20 +95,24 @@ export function NavigationDemo() {
   return (
     <TooltipProvider>
       <SidebarProvider className="relative flex h-[40rem] min-h-0 w-full overflow-hidden rounded-xl border border-(--surface-container-edge)">
-        <Sidebar collapsible="icon" variant="inset" className="absolute">
+        <Sidebar collapsible="icon" variant="inset" className="absolute h-full">
           <SidebarHeader>
-            <div className="flex items-center gap-2 px-2 py-1">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-(--surface-control-bg) shadow-(--surface-shadow-raised)">
+            <div className="flex items-center gap-2 px-2 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-(--surface-control-bg) shadow-(--surface-shadow-raised) group-data-[collapsible=icon]:size-6">
                 <FolderIcon className="size-4" />
               </span>
-              <div className="flex min-w-0 flex-col">
+              <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
                 <span className="truncate text-sm font-medium">Workshop</span>
                 <span className="truncate text-xs text-(--surface-container-fg-muted)">
                   Leather studio
                 </span>
               </div>
             </div>
-            <SidebarInput aria-label="Search the workshop" placeholder="Search" />
+            <SidebarInput
+              aria-label="Search the workshop"
+              placeholder="Search"
+              className="group-data-[collapsible=icon]:hidden"
+            />
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
@@ -118,6 +124,9 @@ export function NavigationDemo() {
                       <HomeIcon />
                       <span>Overview</span>
                     </SidebarMenuButton>
+                    <SidebarMenuAction aria-label="Archive overview">
+                      <MoreHorizontalIcon />
+                    </SidebarMenuAction>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton tooltip="Inbox">
@@ -134,6 +143,7 @@ export function NavigationDemo() {
                     <SidebarMenuSub>
                       <SidebarMenuSubItem>
                         <SidebarMenuSubButton href="#" isActive>
+                          <FolderIcon />
                           <span>Stitched covers</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
@@ -158,7 +168,10 @@ export function NavigationDemo() {
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuSkeleton showIcon />
+                    <SidebarMenuSkeleton
+                      showIcon
+                      className="group-data-[collapsible=icon]:hidden"
+                    />
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarGroupContent>
@@ -176,7 +189,7 @@ export function NavigationDemo() {
           </SidebarFooter>
         </Sidebar>
 
-        <SidebarInset>
+        <SidebarInset className="min-h-0 overflow-y-auto">
           <header className="flex flex-wrap items-center gap-3">
             <SidebarTrigger />
             <Breadcrumb>

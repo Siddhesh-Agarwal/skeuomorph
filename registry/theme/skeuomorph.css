@@ -230,6 +230,7 @@
 [data-slot="navigation-menu-link"]:focus-visible,
 [data-slot="sidebar-menu-button"]:focus-visible,
 [data-slot="sidebar-menu-sub-button"]:focus-visible,
+[data-slot="sidebar-group-label"]:focus-visible,
 [data-slot="sidebar-group-action"]:focus-visible,
 [data-slot="sidebar-menu-action"]:focus-visible,
 [data-slot="scroll-area-viewport"]:focus-visible,
