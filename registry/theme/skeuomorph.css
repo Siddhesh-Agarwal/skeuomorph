@@ -217,6 +217,7 @@
  * rules are unlayered, so a component's `outline-none` cannot cancel them.
  */
 .skeu-surface:focus-visible,
+.skeu-focusable:focus-visible,
 [data-slot="checkbox"]:focus-visible,
 [data-slot="radio-group-item"]:focus-visible,
 [data-slot="switch"]:focus-visible,

@@ -178,9 +178,9 @@ dialog, alert-dialog, sheet, drawer, popover, tooltip, hover-card, dropdown-menu
 
 tabs, accordion, collapsible, card, separator, scroll-area, navigation-menu, breadcrumb, pagination, sidebar, resizable
 
-- [ ] Containers use the flat container role
-- [ ] Flat variants on large surfaces (card, sidebar)
-- [ ] Tabs and navigation states look physical but stay readable
+- [x] Containers use the flat container role
+- [x] Flat variants on large surfaces (card, sidebar)
+- [x] Tabs and navigation states look physical but stay readable
 
 **Exit:** an app-shell demo (sidebar + tabs + cards) runs smoothly with no layout shifts.
 

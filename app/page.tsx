@@ -11,6 +11,7 @@ import { Textarea } from "@/registry/ui/textarea";
 import { Toggle } from "@/registry/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/ui/toggle-group";
 import { FormDemo, PopupDemo } from "./form-demo";
+import { NavigationDemo } from "./navigation-demo";
 import { OverlayDemo } from "./overlay-demo";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -285,6 +286,19 @@ export default function Home() {
         <div className={cn(surface.container, "rounded-xl p-6")}>
           <OverlayDemo />
         </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-sm font-medium tracking-wider uppercase">
+            Navigation and containers
+          </h2>
+          <p className="text-sm opacity-70">
+            Flat containers hold the app shell, while active tabs and sidebar rows are stamped with
+            the checked patch and cream thread.
+          </p>
+        </div>
+        <NavigationDemo />
       </section>
 
       <section className="flex flex-col gap-4">
