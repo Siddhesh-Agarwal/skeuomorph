@@ -379,6 +379,22 @@ export function evaluate(tokens = readTokens()) {
       check(`${material}/${theme}/checked/fg`, checkedFg.rgb, checked, TEXT);
       check(`${material}/${theme}/checked/stitch`, checkedStitch.rgb, checked, NON_TEXT);
 
+      // Active tabs and active sidebar rows stamp the checked patch onto a
+      // trough or a container, not just the base control leather.
+      for (const [suffix, backdrop] of [
+        ["container", role.container.background],
+        ["inset", role.inset.background],
+      ]) {
+        const checkedOnSurface = composite(state.checked, backdrop);
+        check(`${material}/${theme}/checked-${suffix}/fg`, checkedFg.rgb, checkedOnSurface, TEXT);
+        check(
+          `${material}/${theme}/checked-${suffix}/stitch`,
+          checkedStitch.rgb,
+          checkedOnSurface,
+          NON_TEXT,
+        );
+      }
+
       // Tooltips are checked patches floating over the overlay or the page.
       for (const [suffix, backdrop] of [
         ["overlay", role.overlay.background],
@@ -406,6 +422,15 @@ export function evaluate(tokens = readTokens()) {
       // Popup rows highlight with the hover tint over the overlay surface.
       const highlighted = composite(state.hover, role.overlay.background);
       check(`${material}/${theme}/popup/highlight-fg`, role.overlay.fg, highlighted, TEXT);
+
+      // Flat containers and the sidebar sit on the page canvas; their rim must
+      // separate from it.
+      check(
+        `${material}/${theme}/container-on-page/edge`,
+        role.container.edge,
+        pageRgb,
+        NON_TEXT,
+      );
 
       // Error copy is normal ink on the page, not coloured type.
       check(`${material}/${theme}/error/page-fg`, role.container.fg, pageRgb, TEXT);

@@ -88,3 +88,10 @@ test("danger and checked patches are part of the gate", () => {
   // 46 role pairs + 4 danger pairs + 4 checked pairs (two themes each).
   assert.ok(checked >= 58);
 });
+
+test("navigation checked patches and container rim are covered", () => {
+  const { checked, failures } = evaluate();
+  assert.deepEqual(failures, []);
+  // 46 role + 8 danger/checked + 10 navigation pairs per theme pair set; 78 -> 88.
+  assert.ok(checked >= 88);
+});

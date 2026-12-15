@@ -24,6 +24,8 @@ export function mapModule(specifier) {
   if (specifier === "lucide-react" || specifier.includes("icon-placeholder")) return "icon";
   const ui = /^@\/registry\/[^/]+\/ui\/(.+)$/.exec(specifier);
   if (ui) return `@/registry/ui/${ui[1]}`;
+  const hooks = /^@\/registry\/[^/]+\/hooks\/(.+)$/.exec(specifier);
+  if (hooks) return `@/registry/hooks/${hooks[1]}`;
   if (/^@\/registry\/[^/]+\/lib\/utils$/.test(specifier)) return "cn";
   return specifier;
 }

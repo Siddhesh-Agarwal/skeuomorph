@@ -220,7 +220,17 @@
 [data-slot="checkbox"]:focus-visible,
 [data-slot="radio-group-item"]:focus-visible,
 [data-slot="switch"]:focus-visible,
-[data-slot="slider-thumb"]:focus-visible {
+[data-slot="slider-thumb"]:focus-visible,
+[data-slot="button"]:focus-visible,
+[data-slot="toggle"]:focus-visible,
+[data-slot="tabs-trigger"]:focus-visible,
+[data-slot="accordion-trigger"]:focus-visible,
+[data-slot="navigation-menu-trigger"]:focus-visible,
+[data-slot="navigation-menu-link"]:focus-visible,
+[data-slot="sidebar-menu-button"]:focus-visible,
+[data-slot="sidebar-menu-sub-button"]:focus-visible,
+[data-slot="scroll-area-viewport"]:focus-visible,
+[data-slot="resizable-handle"]:focus-visible {
   outline: 2px solid var(--surface-focus-ring);
   outline-offset: 2px;
 }
@@ -300,6 +310,25 @@ textarea.skeu-surface-inset:focus-visible {
   pointer-events: none;
 }
 
+/*
+ * Active navigation rows and the open default tab stamp the checked patch.
+ * The patch is selected by state, not by a surface class, so the theme draws
+ * the cream seam here, like destructive menu rows.
+ */
+[data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"][data-active]::before,
+[data-slot="sidebar-menu-button"][data-active="true"]::before,
+[data-slot="sidebar-menu-sub-button"][data-active="true"]::before,
+[data-slot="navigation-menu-trigger"][data-popup-open]::before,
+[data-slot="navigation-menu-trigger"][data-open]::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px dashed var(--surface-checked-stitch);
+  border-radius: inherit;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 18%));
+  pointer-events: none;
+}
+
 .skeu-surface-container,
 .skeu-surface-overlay {
   --skeu-stitch-offset: 8px;
@@ -366,6 +395,17 @@ textarea.skeu-surface-bare:focus-visible {
   [data-closed],
   [data-starting-style],
   [data-ending-style] {
+    animation: none;
+    transition: none;
+  }
+
+  /* Sidebar, navigation menu, tabs and accordion transitions also stop. */
+  [data-slot="sidebar-wrapper"] *,
+  [data-slot="navigation-menu"] *,
+  [data-slot="tabs-trigger"],
+  [data-slot="accordion-trigger"],
+  [data-slot="accordion-content"],
+  [data-slot="scroll-area-thumb"] {
     animation: none;
     transition: none;
   }

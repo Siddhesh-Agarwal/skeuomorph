@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkParity } from "./parity-check.mjs";
+import { checkParity, mapModule } from "./parity-check.mjs";
 
 const upstream = `
 "use client"
@@ -173,4 +173,8 @@ export { Example }
 `;
   const shipped = withOptions.replace('"data-x"', '"data-y"');
   assert.equal(checkParity(withOptions, shipped).ok, false);
+});
+
+test("hook modules normalize to the skeuomorph hooks group", () => {
+  assert.equal(mapModule("@/registry/base-nova/hooks/use-mobile"), "@/registry/hooks/use-mobile");
 });
