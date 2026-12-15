@@ -425,12 +425,7 @@ export function evaluate(tokens = readTokens()) {
 
       // Flat containers and the sidebar sit on the page canvas; their rim must
       // separate from it.
-      check(
-        `${material}/${theme}/container-on-page/edge`,
-        role.container.edge,
-        pageRgb,
-        NON_TEXT,
-      );
+      check(`${material}/${theme}/container-on-page/edge`, role.container.edge, pageRgb, NON_TEXT);
 
       // Error copy is normal ink on the page, not coloured type.
       check(`${material}/${theme}/error/page-fg`, role.container.fg, pageRgb, TEXT);
