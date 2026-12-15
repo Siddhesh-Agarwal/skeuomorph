@@ -352,6 +352,150 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn", "lucide-react"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn", "lucide-react"],
+      "registryDependencies": [
+        "https://skeuomorph.siddhesh.cc/r/theme.json",
+        "https://skeuomorph.siddhesh.cc/r/button.json",
+        "https://skeuomorph.siddhesh.cc/r/input.json",
+        "https://skeuomorph.siddhesh.cc/r/separator.json",
+        "https://skeuomorph.siddhesh.cc/r/sheet.json",
+        "https://skeuomorph.siddhesh.cc/r/skeleton.json",
+        "https://skeuomorph.siddhesh.cc/r/tooltip.json",
+        "https://skeuomorph.siddhesh.cc/r/use-mobile.json"
+      ],
+      "files": [
+        {
+          "path": "sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "dependencies": ["cn", "react-resizable-panels"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "dependencies": ["cn"],
+      "registryDependencies": ["https://skeuomorph.siddhesh.cc/r/theme.json"],
+      "files": [
+        {
+          "path": "skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
