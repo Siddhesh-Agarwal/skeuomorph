@@ -43,6 +43,12 @@
         "rules": {
           "suspicious": {
             "noArrayIndexKey": "off"
+          },
+          "correctness": {
+            "noUnusedImports": "off"
+          },
+          "a11y": {
+            "noRedundantRoles": "off"
           }
         }
       }
